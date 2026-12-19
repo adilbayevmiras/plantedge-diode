@@ -235,15 +235,15 @@ footer a:hover{color:var(--lime)}
 .feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(48px,6vw,80px)}
 .feat svg{width:40px;height:40px;margin-bottom:16px}
 .feat h3{font-size:clamp(17px,1.3vw,20px)}
-.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:16px}
-.ch{position:relative;padding:22px 20px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);animation:heat 10s var(--ease) infinite;animation-delay:calc(var(--k) * 1.2s)}
-.ch:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:2;width:22px;height:22px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:13px;color:var(--mut)}
-.ch .mono{display:block;margin-bottom:10px;color:var(--red)}
-.ch b{display:block;font:700 16px/1.3 Unbounded,sans-serif}
-.ch span:last-child{display:block;margin-top:6px;font-size:14px;color:var(--mut);line-height:1.45}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-bottom:20px}
+.ch{position:relative;padding:28px 24px 26px;min-height:200px;border-radius:22px;background:var(--card);border:1px solid var(--line);animation:heat 7.5s var(--ease) infinite;animation-delay:calc(var(--k) * 1.5s)}
+.ch:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:15px;color:var(--ink)}
+.ch .mono{display:block;margin-bottom:18px;color:var(--red);font-size:15px}
+.ch b{display:block;font:700 clamp(17px,1.35vw,21px)/1.25 Unbounded,sans-serif}
+.ch span:last-child{display:block;margin-top:10px;font-size:16px;color:var(--mut);line-height:1.5}
 .ch.hot{background:linear-gradient(160deg,rgba(228,87,46,.2),var(--card) 70%)}
 .ch.hot b{color:#ff9d80}
-@keyframes heat{0%,8%{border-color:var(--line);box-shadow:none}14%,40%{border-color:rgba(228,87,46,.75);box-shadow:0 0 0 1px rgba(228,87,46,.35),0 12px 40px -16px rgba(228,87,46,.6)}60%,100%{border-color:var(--line);box-shadow:none}}
+@keyframes heat{0%{border-color:var(--line);box-shadow:none}6%,18%{border-color:rgba(228,87,46,.8);box-shadow:0 14px 44px -18px rgba(228,87,46,.7)}28%,100%{border-color:var(--line);box-shadow:none}}
 .mfig{height:clamp(380px,40vw,540px)}
 .mscroll{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 .minner{position:relative;height:100%;min-width:900px}
@@ -270,7 +270,8 @@ footer a:hover{color:var(--lime)}
 .role .mono{display:block;margin-bottom:8px;color:var(--lime)}
 .head.hw{align-items:center;margin-bottom:24px}
 .galnav{margin-bottom:22px}
-@media(max-width:1100px){.chain{grid-template-columns:repeat(3,minmax(0,1fr))}.ch:nth-child(3)::after{display:none}.feats,.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1200px){.chain{grid-template-columns:minmax(0,1fr);gap:12px}.ch{min-height:0;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;padding:20px 22px}.ch .mono{grid-row:span 2;margin:3px 0 0}.ch span:last-child{margin-top:4px}.ch:not(:last-child)::after{content:"↓";right:auto;left:30px;top:auto;bottom:-20px;transform:none}}
+@media(max-width:1100px){.feats,.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:980px){.scen{grid-template-columns:minmax(0,1fr)}.mhint{display:block}}
 @media(max-width:640px){.chain,.feats,.roles{grid-template-columns:minmax(0,1fr)}.ch::after{display:none}.two{grid-template-columns:minmax(0,1fr)}.mfig{height:420px}}
 @media(prefers-reduced-motion:reduce){.ch{animation:none}}
@@ -375,14 +376,10 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 </div>
 <div class="chain" data-r aria-label="Цепочка последствий одного открытого подключения">
 <div class="ch" style="--k:0"><span class="mono">01</span><b>Офисная сеть</b><span>Заражённое письмо или ноутбук подрядчика</span></div>
-<div class="ch" style="--k:1"><span class="mono">02</span><b>Одно открытое подключение</b><span>Удалённый доступ или ошибка в правилах файрвола</span></div>
-<div class="ch" style="--k:2"><span class="mono">03</span><b>Контроллеры</b><span>Атакующий видит и меняет команды оборудованию</span></div>
-<div class="ch" style="--k:3"><span class="mono">04</span><b>Остановка процесса</b><span>Простой, срыв поставок, ручной перезапуск</span></div>
-<div class="ch hot" style="--k:4"><span class="mono">05</span><b>Авария</b><span>Пожар, выброс, расследование. Из бэкапа не восстановить</span></div>
-</div>
-<div class="why">
-<div class="card" data-r><b>Взлом офиса</b><p>Утекли письма и таблицы. Неприятно, но это данные: их восстанавливают из резервных копий.</p></div>
-<div class="card bad" data-r style="--i:1"><b>Взлом завода</b><p>Остановка производства, пожар, выброс. Сгоревшую турбину из бэкапа не восстановишь.</p></div>
+<div class="ch" style="--k:1"><span class="mono">02</span><b>Открытое подключение</b><span>Удалённый доступ или ошибка в файрволе</span></div>
+<div class="ch" style="--k:2"><span class="mono">03</span><b>Контроллеры</b><span>Чужие команды оборудованию</span></div>
+<div class="ch" style="--k:3"><span class="mono">04</span><b>Остановка</b><span>Простой и срыв поставок</span></div>
+<div class="ch hot" style="--k:4"><span class="mono">05</span><b>Авария</b><span>Пожар, выброс. Турбину из бэкапа не восстановить</span></div>
 </div>
 <div class="card" data-r style="margin-top:16px;padding:32px">
 <h3>Случай Triton: через офис к аварийной защите</h3>
