@@ -296,7 +296,7 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 <h1 class="split h1s">Односторонняя передача телеметрии <span class="lime">между сетями разного уровня доверия</span></h1>
 <p class="lead" data-r style="--i:3">Канал связи, который физически работает только в одну сторону. Показания оборудования уходят на серверы предприятия, в диспетчерскую и аналитику, а вирус или чужая команда не могут пройти обратно в заводскую сеть.</p>
 <div class="cta" data-r style="--i:4">
-<a class="btn mag to-video" href="#video">Ролик за минуту</a>
+<a class="btn mag to-video" href="#video">Ролик за 30 секунд</a>
 <a class="btn lime mag" href="#model">Посмотреть, как работает <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
 </div>
@@ -452,13 +452,14 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 <section id="video"><div class="wrap">
 <div class="vid">
 <div>
-<h2 class="split">Весь принцип за одну минуту</h2>
-<p class="lead" data-r style="margin-top:22px">Короткое объяснение для тех, кто впервые слышит слово «дата-диод». От атаки на завод до луча света, который светит только в одну сторону.</p>
+<h2 class="split">Весь принцип за 30 секунд</h2>
+<p class="lead" data-r style="margin-top:22px">Короткое объяснение для тех, кто впервые слышит слово «дата-диод»: зачем он нужен, как устроен и где его границы.</p>
 <ul class="vlist">
-<li data-r><button data-t="0"><span class="mono">00:00</span><span>Почему завод нельзя подключить к интернету</span></button></li>
-<li data-r style="--i:1"><button data-t="13.4"><span class="mono">00:13</span><span>Атака Triton, 2017 год</span></button></li>
-<li data-r style="--i:2"><button data-t="29.2"><span class="mono">00:29</span><span>Как устроен дата-диод изнутри</span></button></li>
-<li data-r style="--i:3"><button data-t="41.8"><span class="mono">00:41</span><span>Вирус против диода</span></button></li>
+<li data-r><button data-t="0"><span class="mono">00:00</span><span>Почему завод нельзя просто подключить наружу</span></button></li>
+<li data-r style="--i:1"><button data-t="3.5"><span class="mono">00:03</span><span>Атака Triton, 2017 год</span></button></li>
+<li data-r style="--i:2"><button data-t="10"><span class="mono">00:10</span><span>Как устроен JEBE: Sender, луч света, Receiver</span></button></li>
+<li data-r style="--i:3"><button data-t="18"><span class="mono">00:18</span><span>Атака снаружи против диода</span></button></li>
+<li data-r style="--i:4"><button data-t="23"><span class="mono">00:23</span><span>Честно о границах защиты</span></button></li>
 </ul>
 </div>
 <div class="phone" data-r style="--i:2">
@@ -594,7 +595,7 @@ gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')gstep(1);if(e.key==='
 /* video */
 const reel=$('#reel'),play=$('#play');
 play.onclick=()=>{play.classList.add('off');reel.play().catch(()=>{play.classList.remove('off')})};
-reel.addEventListener('play',()=>play.classList.add('off'));reel.addEventListener('ended',()=>play.classList.remove('off'));
+reel.addEventListener('play',()=>play.classList.add('off'));
 $$('.vlist button').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;const go=()=>{reel.currentTime=t;reel.play().catch(()=>{})};if(reel.readyState>=1)go();else{reel.preload='auto';reel.addEventListener('loadedmetadata',go,{once:true});reel.load()}});
 const phone=$('.phone');
 $$('.to-video').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();nav.classList.add('hide');navHidden=true;phone.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});history.replaceState(null,'','#video')}));
