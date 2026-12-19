@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JEBE: дата-диод для промышленных сетей</title>
-<meta name="description" content="Как работает дата-диод: данные с завода уходят наружу по одному оптоволокну, а обратного пути нет физически. Живая модель, схема и прототип изнутри.">
+<meta name="description" content="JEBE: односторонняя передача телеметрии между сетями разного уровня доверия. Данные уходят из заводской сети в сеть предприятия, обратного пути нет физически. Живая модель, схема и прототип изнутри.">
 <meta name="theme-color" content="#0a0d11">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 0 110 150'%3E%3Crect x='20' y='6' width='60' height='10' fill='%23efe8d8'/%3E%3Cpolygon points='20,58 80,58 50,16' fill='%231fa2d6'/%3E%3Crect x='42' y='56' width='16' height='48' fill='%23efe8d8'/%3E%3Cpath d='M50 102V104A22 22 0 0 1 6 104' fill='none' stroke='%23efe8d8' stroke-width='16'/%3E%3C/svg%3E">
 <link rel="preload" href="onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="product.webp" as="image" type="image/webp">
 <style>
 /* COLOUR dark ground, warm cream ink, JEBE blue #1fa2d6 = light/data, terracotta #e4572e = threat
    TYPE   Unbounded (display) + Onest (text) + JetBrains Mono for small technical tags
@@ -125,16 +124,9 @@ nav.hide{transform:translate(-50%,-140%)}
 .tl span{display:block;margin-top:6px;font-size:14.5px;color:var(--mut);line-height:1.45}
 .src{font-size:14px;color:var(--dim);margin-top:20px}
 
-/* philosophy */
-.phil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.phil .card{padding:0}
-.phil .fig{height:300px}
-.phil .txt{padding:24px 28px 28px}
-.phil .txt h3 span{color:var(--mut);font-weight:500}
-
 /* physics */
 .phys{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.phys .fig{height:clamp(300px,30vw,380px)}
+.phys .fig{height:clamp(380px,34vw,460px)}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:22px}
 .steps li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:18px}
 .steps li::before{content:"";width:10px;height:10px;margin-top:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
@@ -236,8 +228,55 @@ footer li{margin:5px 0}
 footer a{text-decoration-color:rgba(239,232,216,.3);text-underline-offset:3px}
 footer a:hover{color:var(--lime)}
 
+/* ---------- round 2 ---------- */
+.h1s{font-size:clamp(30px,3.7vw,60px);line-height:1.08}
+.herofig{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:rgba(15,19,24,.75)}
+.herofig svg{display:block;width:100%;height:auto}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(48px,6vw,80px)}
+.feat svg{width:40px;height:40px;margin-bottom:16px}
+.feat h3{font-size:clamp(17px,1.3vw,20px)}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-bottom:20px}
+.ch{position:relative;padding:28px 24px 26px;min-height:200px;border-radius:22px;background:var(--card);border:1px solid var(--line);animation:heat 7.5s var(--ease) infinite;animation-delay:calc(var(--k) * 1.5s)}
+.ch:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:15px;color:var(--ink)}
+.ch .mono{display:block;margin-bottom:18px;color:var(--red);font-size:15px}
+.ch b{display:block;font:700 clamp(17px,1.35vw,21px)/1.25 Unbounded,sans-serif}
+.ch span:last-child{display:block;margin-top:10px;font-size:16px;color:var(--mut);line-height:1.5}
+.ch.hot{background:linear-gradient(160deg,rgba(228,87,46,.2),var(--card) 70%)}
+.ch.hot b{color:#ff9d80}
+@keyframes heat{0%{border-color:var(--line);box-shadow:none}6%,18%{border-color:rgba(228,87,46,.8);box-shadow:0 14px 44px -18px rgba(228,87,46,.7)}28%,100%{border-color:var(--line);box-shadow:none}}
+.mfig{height:clamp(380px,40vw,540px)}
+.mscroll{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.minner{position:relative;height:100%;min-width:900px}
+.minner canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mhint{display:none;padding:10px 18px 0;margin:0}
+.logw{display:grid;gap:12px}
+.stepper{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:flex-end}
+.stepper .mono{order:-1;margin-right:auto}
+.stepper .btn{min-width:48px;justify-content:center}
+.scen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sc .mono{display:block;margin-bottom:8px}
+.sc h3{margin-bottom:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.o{padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(10,13,17,.4);transition:transform .4s var(--ease)}
+.o i{font-style:normal;display:inline-flex;align-items:center;gap:8px;font:700 13px Unbounded,sans-serif}
+.o i::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dim)}
+.o p{margin-top:8px;font-size:14.5px}
+.o.bad{border-color:rgba(228,87,46,.4)}.o.bad i::before{background:var(--red);box-shadow:0 0 10px var(--red)}
+.o.good{border-color:rgba(31,162,214,.5);background:rgba(31,162,214,.06)}.o.good i::before{background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.o.mid i::before{background:var(--mut)}
+.sc:hover .o.bad{transform:translateY(-3px)}.sc:hover .o.good{transform:translateY(-3px)}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.role svg{display:block;width:100%;height:auto;margin-bottom:22px}
+.role .mono{display:block;margin-bottom:8px;color:var(--lime)}
+.head.hw{align-items:center;margin-bottom:24px}
+.galnav{margin-bottom:22px}
+@media(max-width:1200px){.chain{grid-template-columns:minmax(0,1fr);gap:12px}.ch{min-height:0;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;padding:20px 22px}.ch .mono{grid-row:span 2;margin:3px 0 0}.ch span:last-child{margin-top:4px}.ch:not(:last-child)::after{content:"↓";right:auto;left:30px;top:auto;bottom:-20px;transform:none}}
+@media(max-width:1100px){.feats,.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.scen{grid-template-columns:minmax(0,1fr)}.mhint{display:block}}
+@media(max-width:640px){.chain,.feats,.roles{grid-template-columns:minmax(0,1fr)}.ch::after{display:none}.two{grid-template-columns:minmax(0,1fr)}.mfig{height:420px}}
+@media(prefers-reduced-motion:reduce){.ch{animation:none}}
 @media(max-width:980px){.herog,.head,.phys,.scheme,.vid{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:16/11}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.faq{grid-template-columns:minmax(0,1fr)}.faq h2{position:static}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.s2,.s3,.s4{grid-column:span 2}.r2{grid-row:span 1}.bento .s2.half{grid-column:span 1}.fgrid{grid-template-columns:minmax(0,1fr)}footer ol{columns:1}.scheme .fig{height:560px}}
-@media(max-width:640px){body{font-size:16px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:16px 14px}.stat span{font-size:13px}.why,.phil{grid-template-columns:minmax(0,1fr)}.rules{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.tl::before{display:none}.fig{height:380px}.phys .fig{height:300px}.scheme .fig{height:620px}.ctrl .btn{flex:1 1 auto;justify-content:center}.cta .btn{flex:1 1 auto;justify-content:center}.bento .s2.half{grid-column:span 2}.chip{font-size:13px;padding:8px 11px}
+@media(max-width:640px){body{font-size:16px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:16px 14px}.stat span{font-size:13px}.why,.phil{grid-template-columns:minmax(0,1fr)}.rules{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.tl::before{display:none}.fig{height:380px}.phys .fig{height:400px}.scheme .fig{height:620px}.ctrl .btn{flex:1 1 auto;justify-content:center}.cta .btn{flex:1 1 auto;justify-content:center}.bento .s2.half{grid-column:span 2}.chip{font-size:13px;padding:8px 11px}
 table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}tr:last-child{border-bottom:0}tbody th{grid-column:1/-1;width:auto;border:0;padding:16px 16px 4px}td{border:0;padding:6px 16px 16px;font-size:14.5px}td::before{content:attr(data-l);display:block;font:500 12px "JetBrains Mono",monospace;color:var(--dim);margin-bottom:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js [data-r]{opacity:1;transform:none}.js .split .w>span{transform:none}}
 </style>
@@ -254,36 +293,93 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 <header class="hero" id="top"><div class="wrap">
 <div class="herog">
 <div>
-<h1 class="split">Данные уходят наружу. <span class="lime">Обратно не проходит ничего.</span></h1>
-<p class="lead" data-r style="--i:3">Канал связи, который физически работает только в одну сторону. Показания турбин и насосов уходят в офис, облако и аналитику, а вирус или чужая команда не могут пройти назад: у этого канала просто нет обратной дороги.</p>
+<h1 class="split h1s">Односторонняя передача телеметрии <span class="lime">между сетями разного уровня доверия</span></h1>
+<p class="lead" data-r style="--i:3">Канал связи, который физически работает только в одну сторону. Показания оборудования уходят на серверы предприятия, в диспетчерскую и аналитику, а вирус или чужая команда не могут пройти обратно в заводскую сеть.</p>
 <div class="cta" data-r style="--i:4">
 <a class="btn mag to-video" href="#video">Ролик за минуту</a>
 <a class="btn lime mag" href="#model">Посмотреть, как работает <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
 </div>
-<div class="photo" data-r style="--i:2">
-<img src="product.webp" width="1179" height="654" alt="Два промышленных компьютера, соединённые жёлтым оптоволокном" data-par="-.12" fetchpriority="high">
-<div class="beam"></div>
-<div class="chip c2"><span class="dot"></span>TX → одно волокно → RX</div>
-<div class="chip c3">Caster + Catcher</div>
-<div class="chip c1"><span class="dot" style="background:var(--red);box-shadow:0 0 12px var(--red)"></span>обратно: 0 бит</div>
+<div class="herofig" data-r style="--i:2">
+<svg viewBox="0 0 600 500" role="img" aria-label="Схема: данные идут из заводской сети через дата-диод в сеть предприятия, обратного пути нет">
+<defs>
+<linearGradient id="hMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c6772"/><stop offset="1" stop-color="#2a3138"/></linearGradient>
+<linearGradient id="hCase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8892"/><stop offset=".5" stop-color="#4b555f"/><stop offset="1" stop-color="#2b3239"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="292" height="500" fill="rgba(31,162,214,.07)"/>
+<rect x="308" y="0" width="292" height="500" fill="rgba(239,232,216,.03)"/>
+<line x1="300" y1="0" x2="300" y2="500" stroke="rgba(31,162,214,.5)" stroke-width="2" stroke-dasharray="2 8"/>
+<text x="22" y="38" font-family="Unbounded,sans-serif" font-weight="700" font-size="15" fill="#efe8d8">Заводская сеть · OT</text>
+<text x="22" y="58" font-family="Onest,sans-serif" font-size="12.5" fill="#1fa2d6">высокий уровень доверия</text>
+<text x="578" y="38" text-anchor="end" font-family="Unbounded,sans-serif" font-weight="700" font-size="15" fill="#efe8d8">Сеть предприятия · IT</text>
+<text x="578" y="58" text-anchor="end" font-family="Onest,sans-serif" font-size="12.5" fill="#a9a596">уровень доверия ниже</text>
+<!-- turbine -->
+<g transform="translate(40 110)">
+<rect x="0" y="86" width="200" height="10" rx="3" fill="#2a3138"/>
+<path d="M6 40 L96 22 L96 84 L6 66 Z" fill="url(#hCase)" stroke="#8a949d" stroke-width="1"/>
+<path d="M6 53 H96" stroke="#1a2027" stroke-width="2"/>
+<path d="M30 35V71M54 30V76M78 26V80" stroke="#1a2027" stroke-width="1.4" opacity=".7"/>
+<path d="M40 30 V6 H86" fill="none" stroke="#6f7983" stroke-width="7" stroke-linejoin="round"/>
+<rect x="96" y="49" width="26" height="8" fill="#8a949d"/>
+<rect x="122" y="30" width="72" height="48" rx="8" fill="url(#hMetal)" stroke="#8a949d" stroke-width="1"/>
+<path d="M132 36V72M142 36V72M152 36V72M162 36V72M172 36V72M182 36V72" stroke="#1a2027" stroke-width="2" opacity=".55"/>
+<circle cx="109" cy="53" r="9" fill="#182027" stroke="#efe8d8" stroke-width="1.5"/>
+<g transform="translate(109 53)"><path d="M0 -7V7M-7 0H7" stroke="#1fa2d6" stroke-width="2"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.4s" repeatCount="indefinite"/></path></g>
+<circle cx="60" cy="18" r="4" fill="#1fa2d6"><animate attributeName="opacity" values="1;.25;1" dur="1.2s" repeatCount="indefinite"/></circle>
+<circle cx="160" cy="22" r="4" fill="#1fa2d6"><animate attributeName="opacity" values=".25;1;.25" dur="1.2s" repeatCount="indefinite"/></circle>
+<text x="100" y="120" text-anchor="middle" font-family="Onest,sans-serif" font-size="13" fill="#a9a596">турбина и датчики</text>
+</g>
+<!-- PLC -->
+<g transform="translate(46 262)">
+<rect width="104" height="60" rx="8" fill="#161c22" stroke="rgba(239,232,216,.35)"/>
+<rect x="10" y="10" width="14" height="40" rx="2" fill="#2a3138"/><rect x="28" y="10" width="14" height="40" rx="2" fill="#2a3138"/><rect x="46" y="10" width="14" height="40" rx="2" fill="#2a3138"/><rect x="64" y="10" width="14" height="40" rx="2" fill="#2a3138"/><rect x="82" y="10" width="14" height="40" rx="2" fill="#2a3138"/>
+<circle cx="17" cy="17" r="2.5" fill="#5bd16f"/><circle cx="35" cy="17" r="2.5" fill="#5bd16f"><animate attributeName="opacity" values="1;.2;1" dur=".9s" repeatCount="indefinite"/></circle><circle cx="53" cy="17" r="2.5" fill="#5bd16f"/><circle cx="71" cy="17" r="2.5" fill="#5bd16f"><animate attributeName="opacity" values=".2;1;.2" dur="1.3s" repeatCount="indefinite"/></circle><circle cx="89" cy="17" r="2.5" fill="#5bd16f"/>
+<text x="52" y="82" text-anchor="middle" font-family="Onest,sans-serif" font-size="13" fill="#a9a596">контроллеры PLC</text>
+</g>
+<path d="M140 232 V248 H98 V262" fill="none" stroke="rgba(239,232,216,.3)" stroke-width="2"/>
+<path d="M150 292 H202 V344" fill="none" stroke="rgba(239,232,216,.3)" stroke-width="2"/>
+<!-- Sender / Receiver -->
+<g transform="translate(150 344)"><rect width="104" height="62" rx="9" fill="url(#hMetal)" stroke="#8a949d"/><rect x="10" y="40" width="84" height="14" rx="4" fill="#1a2027"/><circle cx="84" cy="47" r="3" fill="#1fa2d6"/><text x="52" y="27" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="13" fill="#efe8d8">Sender</text><text x="52" y="84" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" fill="#a9a596">передатчик TX</text></g>
+<g transform="translate(346 344)"><rect width="104" height="62" rx="9" fill="url(#hMetal)" stroke="#8a949d"/><rect x="10" y="40" width="84" height="14" rx="4" fill="#1a2027"/><circle cx="84" cy="47" r="3" fill="#1fa2d6"/><text x="52" y="27" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="13" fill="#efe8d8">Receiver</text><text x="52" y="84" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" fill="#a9a596">приёмник RX</text></g>
+<line x1="254" y1="375" x2="346" y2="375" stroke="rgba(31,162,214,.25)" stroke-width="12" stroke-linecap="round"/>
+<line x1="254" y1="375" x2="346" y2="375" stroke="#1fa2d6" stroke-width="3"/>
+<circle r="4" fill="#fff"><animateMotion dur="1.2s" repeatCount="indefinite" path="M256 375H344"/></circle>
+<circle r="4" fill="#fff"><animateMotion dur="1.2s" begin=".6s" repeatCount="indefinite" path="M256 375H344"/></circle>
+<g transform="translate(300 330)"><rect x="-52" y="-14" width="104" height="26" rx="13" fill="rgba(10,13,17,.9)" stroke="rgba(31,162,214,.5)"/><text y="4" text-anchor="middle" font-family="Onest,sans-serif" font-weight="600" font-size="12.5" fill="#1fa2d6">дата-диод</text></g>
+<g transform="translate(300 450)"><rect x="-96" y="-15" width="192" height="28" rx="14" fill="#e4572e"/><text y="4" text-anchor="middle" font-family="Onest,sans-serif" font-weight="700" font-size="12.5" fill="#fff">✕ обратно: нет передатчика</text></g>
+<!-- server and dashboard -->
+<path d="M398 344 V293 H478" fill="none" stroke="rgba(239,232,216,.3)" stroke-width="2"/>
+<g transform="translate(478 256)"><rect width="76" height="74" rx="7" fill="#161c22" stroke="rgba(239,232,216,.35)"/><rect x="8" y="9" width="60" height="14" rx="3" fill="#2a3138"/><rect x="8" y="30" width="60" height="14" rx="3" fill="#2a3138"/><rect x="8" y="51" width="60" height="14" rx="3" fill="#2a3138"/><circle cx="60" cy="16" r="2.5" fill="#1fa2d6"><animate attributeName="opacity" values="1;.2;1" dur=".8s" repeatCount="indefinite"/></circle><circle cx="60" cy="37" r="2.5" fill="#5bd16f"/><circle cx="60" cy="58" r="2.5" fill="#1fa2d6"><animate attributeName="opacity" values=".2;1;.2" dur="1.1s" repeatCount="indefinite"/></circle><text x="38" y="96" text-anchor="middle" font-family="Onest,sans-serif" font-size="13" fill="#a9a596">сервер истории</text></g>
+<path d="M516 256 V232" fill="none" stroke="rgba(239,232,216,.3)" stroke-width="2"/>
+<g transform="translate(380 96)"><rect width="196" height="136" rx="10" fill="#161c22" stroke="rgba(239,232,216,.45)" stroke-width="1.5"/>
+<text x="14" y="24" font-family="Onest,sans-serif" font-weight="600" font-size="12" fill="#efe8d8">Дашборд · турбина 1</text>
+<polyline fill="none" stroke="#1fa2d6" stroke-width="2.4" points="14,100 40,88 66,94 92,70 118,78 144,58 170,66 182,54"><animate attributeName="points" dur="4s" repeatCount="indefinite" values="14,100 40,88 66,94 92,70 118,78 144,58 170,66 182,54;14,96 40,92 66,80 92,84 118,64 144,70 170,52 182,60;14,100 40,88 66,94 92,70 118,78 144,58 170,66 182,54"/></polyline>
+<path d="M14 116H182" stroke="rgba(239,232,216,.15)"/>
+<text x="14" y="44" font-family="JetBrains Mono,monospace" font-size="11" fill="#a9a596">t° 482 · об/мин 3000</text>
+</g>
+</svg>
 </div>
 </div>
-<div class="stats">
-<div class="stat" data-r style="--i:1"><b data-count="1">1</b><span>волокно вместо двух</span></div>
-<div class="stat" data-r style="--i:2"><b><span data-count="0" data-from="1024">0</span> бит</b><span>проходит обратно</span></div>
-<div class="stat" data-r style="--i:3"><b data-count="2">2</b><span>компьютера по разные стороны</span></div>
+<div class="feats">
+<div class="card feat" data-r style="--i:1"><svg viewBox="0 0 44 44" fill="none" stroke="#1fa2d6" stroke-width="2.4" stroke-linecap="round"><path d="M6 22h26M26 14l8 8-8 8"/><path d="M14 34l-6-6M8 34l6-6" stroke="#e4572e"/></svg><h3>Физически односторонний канал</h3><p>У приёмника нет передатчика. Обратный путь невозможен даже при ошибке в настройке.</p></div>
+<div class="card feat" data-r style="--i:2"><svg viewBox="0 0 44 44" fill="none" stroke="#1fa2d6" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="10" width="32" height="24" rx="4"/><path d="M12 18h6M12 24h12M26 18h6"/></svg><h3>Промышленные протоколы</h3><p>Данные напрямую с контроллеров по IEC 104 и OPC UA.</p></div>
+<div class="card feat" data-r style="--i:3"><svg viewBox="0 0 44 44" fill="none" stroke="#1fa2d6" stroke-width="2.4" stroke-linecap="round"><path d="M12 6h14l8 8v24H12z"/><path d="M17 26l4 4 7-8"/></svg><h3>Передача файлов с проверкой</h3><p>Файл собирается и сверяется по контрольной сумме. Повреждённый файл не появится.</p></div>
+<div class="card feat" data-r style="--i:4"><svg viewBox="0 0 44 44" fill="none" stroke="#1fa2d6" stroke-width="2.4" stroke-linecap="round"><path d="M8 34V22M16 34V14M24 34V24M32 34V10"/><path d="M6 38h32"/></svg><h3>Данные для всех систем предприятия</h3><p>История процесса, дашборды, SIEM и отчёты получают копию потока.</p></div>
 </div>
 </div></header>
+
 
 <section id="why"><div class="wrap">
 <div class="head">
 <h2 class="split">Почему завод нельзя просто подключить к интернету</h2>
 <p class="lead" data-r>Внутри завода своя сеть, OT (операционные технологии). В ней контроллеры, которые открывают клапаны и крутят турбины. Компании нужны их данные, но каждое подключение наружу становится дверью, через которую можно войти.</p>
 </div>
-<div class="why">
-<div class="card" data-r><b>Взлом офиса</b><p>Утекли письма и таблицы. Неприятно, но это данные: их восстанавливают из резервных копий.</p></div>
-<div class="card bad" data-r style="--i:1"><b>Взлом завода</b><p>Остановка производства, пожар, выброс. Сгоревшую турбину из бэкапа не восстановишь.</p></div>
+<div class="chain" data-r aria-label="Цепочка последствий одного открытого подключения">
+<div class="ch" style="--k:0"><span class="mono">01</span><b>Офисная сеть</b><span>Заражённое письмо или ноутбук подрядчика</span></div>
+<div class="ch" style="--k:1"><span class="mono">02</span><b>Открытое подключение</b><span>Удалённый доступ или ошибка в файрволе</span></div>
+<div class="ch" style="--k:2"><span class="mono">03</span><b>Контроллеры</b><span>Чужие команды оборудованию</span></div>
+<div class="ch" style="--k:3"><span class="mono">04</span><b>Остановка</b><span>Простой и срыв поставок</span></div>
+<div class="ch hot" style="--k:4"><span class="mono">05</span><b>Авария</b><span>Пожар, выброс. Турбину из бэкапа не восстановить</span></div>
 </div>
 <div class="card" data-r style="margin-top:16px;padding:32px">
 <h3>Случай Triton: через офис к аварийной защите</h3>
@@ -301,34 +397,25 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 <section id="model" style="padding-top:40px"><div class="wrap">
 <div class="head">
 <h2 class="split">Живая модель: попробуй атаковать</h2>
-<p class="lead" data-r>Слева завод, справа офис и облако. Данные с турбины идут через Caster, оптоволокно и Catcher к графикам. Нажми «Атаковать снаружи» и посмотри, где остановится вирус.</p>
+<p class="lead" data-r>Стенд разбит на зоны по уровню доверия: от турбины и контроллеров до сети предприятия и интернета. Данные идут слева направо через дата-диод. Нажми «Атаковать снаружи» и посмотри, где остановится вирус.</p>
 </div>
 <div class="stage" data-r>
-<div class="fig" id="heroFig"><canvas id="hero" role="img" aria-label="Анимация: данные идут с завода через дата-диод в офис, атака из интернета останавливается на диоде"></canvas></div>
+<div class="fig mfig" id="heroFig"><div class="mscroll"><div class="minner" id="heroInner"><canvas id="hero" role="img" aria-label="Анимация: зоны доверия от турбины до интернета, данные идут через дата-диод в сеть предприятия, атака из интернета останавливается на диоде"></canvas></div></div></div>
+<p class="mhint mono">Листайте схему вбок →</p>
 <div class="ctrl">
-<p class="status" id="status" aria-live="polite">Показания с турбины идут на сервер в офисе.</p>
+<p class="status" id="status" aria-live="polite">Показания турбины идут через контроллеры и SCADA на сервер предприятия.</p>
 <button class="btn sm" id="bPause" aria-pressed="false">Пауза</button>
 <button class="btn warn sm mag" id="bAtk">Атаковать снаружи</button>
 <button class="btn lime sm mag" id="bSend">Отправить данные</button>
-</div>
-</div>
-</div></section>
 
-<section id="philosophy"><div class="wrap">
-<div class="head">
-<h2 class="split">Файрвол работает как кран. Диод работает как насос.</h2>
-<p class="lead" data-r>Кран можно открыть, и тогда вода пойдёт в любую сторону. Насос качает только в одну, как его ни крути.</p>
 </div>
-<div class="phil">
-<div class="card" data-r><div class="fig"><svg id="pValve" role="img" aria-label="Файрвол как кран между двумя баками"></svg></div><div class="txt"><h3>Файрвол <span>как кран</span></h3><p>Правила решают, когда кран открыт. Одна ошибка в правилах, и поток может пойти обратно, на завод.</p></div></div>
-<div class="card" data-r style="--i:1"><div class="fig"><svg id="pPump" role="img" aria-label="Дата-диод как насос, который качает только из OT в IT"></svg></div><div class="txt"><h3>Дата-диод <span>как насос</span></h3><p>Устройство качает данные только из OT в IT. Обратного хода у него нет физически.</p></div></div>
 </div>
 </div></section>
 
 <section id="physics"><div class="wrap">
 <div class="head">
 <h2 class="split">Как это работает физически</h2>
-<p class="lead" data-r>В обычном сетевом кабеле две дороги: туда и обратно. В дата-диоде вторую дорогу убирают совсем.</p>
+<p class="lead" data-r>В обычной сетевой линии две дороги: туда и обратно. В дата-диоде обратную дорогу убирают совсем: на стороне завода стоит только передатчик, на стороне предприятия только приёмник.</p>
 </div>
 <div class="tabs" role="tablist" aria-label="Режим линии" data-r>
 <button class="tab" role="tab" aria-selected="false" id="pNormal">Обычная сеть</button>
@@ -338,9 +425,9 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 <div class="stage" data-r><div class="fig" id="physFig"><svg id="phys" role="img" aria-label="Оптическая линия: передатчик и приёмник"></svg></div></div>
 <ul class="steps">
 <li data-r><div><b>Свет вместо тока</b><span>Данные идут вспышками лазера по оптоволокну: вспышка означает единицу, темнота означает ноль.</span></div></li>
-<li data-r style="--i:1"><div><b>Одно волокно</b><span>Слева только передатчик (TX), справа только фотоприёмник (RX). Второго волокна нет.</span></div></li>
+<li data-r style="--i:1"><div><b>Одно направление</b><span>На стороне завода только передатчик (TX), на стороне предприятия только фотоприёмник (RX). Обратной линии нет.</span></div></li>
 <li data-r style="--i:2"><div><b>Приёмник не умеет светить</b><span>Фотоприёмник может только ловить свет. Ни одна программа не заставит его отправить сигнал назад.</span></div></li>
-<li data-r style="--i:3"><div><b>Назад не проходит ни бита</b><span>Даже если взломать всё на стороне офиса, до завода не дойдёт ни один сигнал.</span></div></li>
+<li data-r style="--i:3"><div><b>Назад не проходит ни бита</b><span>Даже если взломать всё на стороне предприятия, до завода не дойдёт ни один сигнал.</span></div></li>
 </ul>
 </div>
 </div></section>
@@ -348,7 +435,7 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 <section id="scheme"><div class="wrap">
 <div class="head">
 <h2 class="split">Как устроен прототип изнутри</h2>
-<p class="lead" data-r>Caster стоит внутри завода и собирает данные. Catcher стоит снаружи и раздаёт их. Между ними одно волокно. Выбери сценарий: на любой шаг справа можно нажать.</p>
+<p class="lead" data-r>Sender стоит внутри заводской сети и собирает данные. Receiver стоит в сети предприятия и раздаёт их. Между ними односторонняя оптическая линия. Выбери сценарий и листай шаги: нажатие на шаг останавливает показ на нём.</p>
 </div>
 <div class="tabs" role="tablist" aria-label="Сценарий" data-r>
 <button class="tab" role="tab" aria-selected="true" data-mode="tele">Телеметрия</button>
@@ -357,7 +444,8 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 </div>
 <div class="scheme">
 <div class="stage" data-r><div class="fig" id="schFig"><svg id="sch" role="img" aria-label="Схема прохождения данных через дата-диод"></svg></div></div>
-<ol class="log" id="log"></ol>
+<div class="logw"><ol class="log" id="log"></ol>
+<div class="stepper" data-r><button class="btn sm" id="sPrev" aria-label="Предыдущий шаг">←</button><button class="btn sm" id="sPlay" aria-pressed="true">Пауза</button><button class="btn sm" id="sNext" aria-label="Следующий шаг">→</button><span class="mono" id="sCount" aria-live="polite">Шаг 1 из 8</span></div></div>
 </div>
 </div></section>
 
@@ -381,14 +469,16 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 </div></section>
 
 <section id="hardware" style="padding-bottom:60px"><div class="wrap">
-<div class="head">
+<div class="head hw">
 <h2 class="split">Настоящее железо, не рендер</h2>
-<div data-r><p class="lead">От прозрачного корпуса с проводами до промышленных безвентиляторных компьютеров.</p><div class="galnav" style="margin-top:22px"><button id="gPrev" aria-label="Назад">←</button><button id="gNext" aria-label="Вперёд">→</button></div></div>
-</div></div>
+<p class="lead" data-r>От прозрачного корпуса с проводами до промышленных безвентиляторных компьютеров.</p>
+</div>
+<div class="galnav" data-r><button id="gPrev" aria-label="Назад">←</button><button id="gNext" aria-label="Вперёд">→</button></div>
+</div>
 <div class="gal" id="gal" data-r>
-<figure class="shot" style="margin:0"><div class="im"><img src="product.webp" width="1179" height="654" alt="Два промышленных компьютера с жёлтым оптоволокном" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Рабочий стенд</b><span>Два промышленных ПК и одно волокно между ними</span></figcaption></figure>
-<figure class="shot" style="margin:0"><div class="im"><img src="laptop.webp" width="1062" height="589" alt="Промышленный компьютер рядом с ноутбуком" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Настройка и мониторинг</b><span>Ubuntu, Docker и Kafka на каждом компьютере</span></figcaption></figure>
-<figure class="shot tall" style="margin:0"><div class="im"><img src="desk.webp" width="630" height="840" alt="Caster и Catcher на рабочем столе" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Сборка</b><span>Caster и Catcher во время сборки</span></figcaption></figure>
+<figure class="shot" style="margin:0"><div class="im"><img src="product.webp" width="1179" height="654" alt="Два промышленных компьютера с жёлтым оптоволокном" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Рабочий стенд</b><span>Два промышленных ПК и оптическая линия между ними</span></figcaption></figure>
+<figure class="shot" style="margin:0"><div class="im"><img src="laptop.webp" width="1062" height="589" alt="Промышленный компьютер рядом с ноутбуком" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Настройка и мониторинг</b><span>Ubuntu и Docker на каждом компьютере</span></figcaption></figure>
+<figure class="shot tall" style="margin:0"><div class="im"><img src="desk.webp" width="630" height="840" alt="Sender и Receiver на рабочем столе" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Сборка</b><span>Sender и Receiver во время сборки</span></figcaption></figure>
 <figure class="shot tall" style="margin:0"><div class="im"><img src="proto-case.webp" width="384" height="512" alt="Первый прототип в прозрачном корпусе" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Первый прототип</b><span>Прозрачный корпус и знак высокого напряжения</span></figcaption></figure>
 <figure class="shot tall" style="margin:0"><div class="im"><img src="proto-board.webp" width="477" height="840" alt="Плата прототипа изнутри" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Прототип изнутри</b><span>Плата, сетевые адаптеры, оптика</span></figcaption></figure>
 <figure class="shot tall" style="margin:0"><div class="im"><img src="proto-inside.webp" width="630" height="840" alt="Сетевые адаптеры в коробках" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Сетевые адаптеры</b><span>Оптические карты для второго прототипа</span></figcaption></figure>
@@ -405,7 +495,7 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 <div class="card tilt" data-r><svg viewBox="0 0 44 44" fill="none" stroke="#1fa2d6" stroke-width="2.4" stroke-linecap="round"><path d="M6 16h26l-6-6M38 28H12l6 6"/><path d="M30 34l8-8M38 34l-8-8" stroke="#e4572e"/></svg><h3>Без «рукопожатия»</h3><p>Обычное соединение (TCP) начинается с обмена приветствиями: «привет» и ответный «привет». Ответ не придёт, поэтому данные шлют по UDP: отправил и не ждёшь.</p></div>
 <div class="card tilt" data-r style="--i:1"><svg viewBox="0 0 44 44" fill="none" stroke="#1fa2d6" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="10" width="32" height="24" rx="5"/><path d="M12 18h10M12 24h20M12 29h14"/></svg><h3>Адрес записан заранее</h3><p>Сеть спрашивает «чей это адрес?», но ответить приёмник не может. Поэтому его адрес (MAC) заранее прописывают на отправителе.</p></div>
 <div class="card tilt" data-r style="--i:2"><svg viewBox="0 0 44 44" fill="none" stroke="#1fa2d6" stroke-width="2.4" stroke-linecap="round"><circle cx="22" cy="22" r="14"/><path d="M22 14v9l6 4"/></svg><h3>Ping молчит, так и надо</h3><p>Проверка «ты тут?» без ответа не работает. Канал проверяют иначе: смотрят на приёмнике, какие пакеты пришли.</p></div>
-<div class="card tilt" data-r style="--i:3"><svg viewBox="0 0 44 44" fill="none" stroke="#1fa2d6" stroke-width="2.4" stroke-linecap="round"><path d="M8 12h28M8 22h28M8 32h16"/><path d="M28 31l4 4 7-8"/></svg><h3>Переспросить нельзя</h3><p>Пакеты нумеруют, файлы отправляют с контрольной суммой и повтором. Получатель сам видит, всё ли дошло.</p></div>
+<div class="card tilt" data-r style="--i:3"><svg viewBox="0 0 44 44" fill="none" stroke="#1fa2d6" stroke-width="2.4" stroke-linecap="round"><path d="M8 12h28M8 22h28M8 32h16"/><path d="M28 31l4 4 7-8"/></svg><h3>Переспросить нельзя</h3><p>Пакеты нумеруют, добавляют коды восстановления и дублируют отправку. Получатель сам видит, всё ли дошло.</p></div>
 </div>
 </div></section>
 
@@ -414,51 +504,41 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 <h2 class="split">Диод и файрвол: в чём разница</h2>
 <p class="lead" data-r>Файрвол фильтрует трафик, который может идти в обе стороны. Диод убирает обратное направление физически. Программы по обе стороны диода остаются обычными серверами, и их по-прежнему нужно обновлять и защищать.</p>
 </div>
-<div class="tbl" data-r><table>
-<thead><tr><th></th><th>Файрвол</th><th>Дата-диод</th></tr></thead>
-<tbody>
-<tr><th>Чем ограничивает трафик</th><td data-l="Файрвол">Программными правилами. Канал двусторонний, правила решают, что пропустить</td><td data-l="Дата-диод">Физикой линии: одно волокно, у приёмника нет передатчика</td></tr>
-<tr><th>Ошибка в настройке</th><td data-l="Файрвол">Может открыть путь внутрь</td><td data-l="Дата-диод">Может остановить передачу данных, но обратный путь не создаст</td></tr>
-<tr><th>Уязвимость в софте</th><td data-l="Файрвол">Через уязвимость в самом файрволе можно попасть внутрь</td><td data-l="Дата-диод">Взломать можно компьютер снаружи, но сигнал внутрь всё равно не пройдёт</td></tr>
-<tr><th>Работа с протоколами</th><td data-l="Файрвол">Двусторонние протоколы (IEC 104, OPC UA) работают напрямую</td><td data-l="Дата-диод">Нужны посредники с двух сторон: сборщик опрашивает оборудование внутри, провайдер отдаёт копию данных снаружи</td></tr>
-<tr><th>Обслуживание</th><td data-l="Файрвол">Обновления, аудит правил</td><td data-l="Дата-диод">Обновления ПО и сборщиков протоколов на обоих компьютерах. Сам оптический канал настраивать не нужно</td></tr>
-<tr><th>Управление заводом снаружи</th><td data-l="Файрвол">Возможно, если разрешено правилами</td><td data-l="Дата-диод">Невозможно, только наблюдение</td></tr>
-</tbody></table></div>
+<div class="scen">
+<div class="card sc" data-r><span class="mono">сценарий 1</span><h3>Ошибка в настройке</h3><div class="two"><div class="o bad"><i>Файрвол</i><p>Одно лишнее правило может открыть путь внутрь.</p></div><div class="o good"><i>Дата-диод</i><p>Может остановить передачу данных, но обратный путь не создаст.</p></div></div></div>
+<div class="card sc" data-r style="--i:1"><span class="mono">сценарий 2</span><h3>Взломан узел на границе</h3><div class="two"><div class="o bad"><i>Файрвол</i><p>Через уязвимость в самом файрволе можно переписать правила и попасть внутрь.</p></div><div class="o good"><i>Дата-диод</i><p>Взломать можно компьютер снаружи, но сигнал внутрь всё равно не пройдёт.</p></div></div></div>
+<div class="card sc" data-r style="--i:2"><span class="mono">сценарий 3</span><h3>Нужно обновить ПО</h3><div class="two"><div class="o mid"><i>Файрвол</i><p>Обновления прошивки и регулярный аудит правил.</p></div><div class="o mid"><i>Дата-диод</i><p>Обновления ОС и сборщиков протоколов на обоих компьютерах. Сам оптический канал настраивать не нужно.</p></div></div></div>
+<div class="card sc" data-r style="--i:3"><span class="mono">сценарий 4</span><h3>Нужен доступ снаружи</h3><div class="two"><div class="o mid"><i>Файрвол</i><p>Возможен, если разрешён правилами. Двусторонние протоколы работают напрямую.</p></div><div class="o mid"><i>Дата-диод</i><p>Только наблюдение. С каждой стороны нужны посредники: сборщик опрашивает оборудование внутри, провайдер отдаёт копию данных снаружи.</p></div></div></div>
+</div>
+
 <p class="src">Руководство NIST по безопасности промышленных систем (SP 800-82) описывает дата-диод как однонаправленный шлюз: устройство пропускает данные только в одну сторону.</p>
 </div></section>
 
 <section><div class="wrap">
 <div class="head">
 <h2 class="split">Что можно делать с данными завода</h2>
-<p class="lead" data-r>Раньше данные оборудования оставались внутри заводской сети. Когда они безопасно выходят наружу, их можно использовать в офисе и облаке.</p>
+<p class="lead" data-r>Раньше данные оборудования оставались внутри заводской сети. Когда они безопасно выходят в сеть предприятия, ими пользуются разные службы, и никто из них не может ничего изменить на заводе.</p>
 </div>
-<div class="bento">
-<div class="card big s4 r2 tilt" data-r><h3>История процесса и дашборды для всех площадок</h3><p>Все измерения за годы, графики и KPI на одном экране. Руководство видит завод в реальном времени, не имея доступа к управлению.</p></div>
-<div class="card s2 tilt" data-r style="--i:1"><h3>Управление тревогами</h3><p>Разбор аварийных сигналов и их причин</p></div>
-<div class="card s2 tilt" data-r style="--i:2"><h3>Мониторинг безопасности</h3><p>Логи и инфраструктура в SIEM</p></div>
-<div class="card s2 half tilt" data-r><h3>Облако и Power BI</h3><p>Отчёты в привычных инструментах</p></div>
-<div class="card s2 half tilt" data-r style="--i:1"><h3>Предиктивная аналитика</h3><p>Модели, которые замечают поломку заранее</p></div>
-<div class="card s2 imgc" data-r style="--i:2"><img src="laptop.webp" width="1062" height="589" alt="Мониторинг данных с завода на ноутбуке" loading="lazy" decoding="async"></div>
-<div class="card s3 tilt" data-r><h3>Оптимизация процесса</h3><p>Поиск потерь по живым данным</p></div>
-<div class="card s3 tilt" data-r style="--i:1"><h3>Удалённые эксперты</h3><p>Специалисты видят процесс, но не могут ничего нажать</p></div>
+<div class="roles">
+<div class="card role" data-r><svg viewBox="0 0 200 80" aria-hidden="true"><path d="M0 70H200" stroke="rgba(239,232,216,.15)"/><polyline fill="none" stroke="#1fa2d6" stroke-width="2.5" points="0,58 25,50 50,54 75,36 100,42 125,26 150,32 175,18 200,22"/><polyline fill="none" stroke="#efe8d8" stroke-opacity=".4" stroke-width="1.6" points="0,64 25,60 50,62 75,52 100,56 125,46 150,50 175,40 200,44"/></svg><span class="mono">диспетчер и инженер</span><h3>История процесса и тренды</h3><p>Все измерения за годы на одном экране по каждой площадке.</p></div>
+<div class="card role" data-r style="--i:1"><svg viewBox="0 0 200 80" aria-hidden="true"><rect x="0" y="8" width="200" height="14" rx="4" fill="rgba(239,232,216,.07)"/><rect x="0" y="30" width="200" height="14" rx="4" fill="rgba(228,87,46,.25)"/><rect x="0" y="52" width="200" height="14" rx="4" fill="rgba(239,232,216,.07)"/><circle cx="10" cy="15" r="3" fill="#5bd16f"/><circle cx="10" cy="37" r="3" fill="#e4572e"/><circle cx="10" cy="59" r="3" fill="#5bd16f"/><path d="M22 15h90M22 37h120M22 59h70" stroke="rgba(239,232,216,.35)" stroke-width="3" stroke-linecap="round"/></svg><span class="mono">служба ИБ</span><h3>Журналы в SIEM</h3><p>События оборудования и сетей рядом с остальными журналами предприятия.</p></div>
+<div class="card role" data-r style="--i:2"><svg viewBox="0 0 200 80" aria-hidden="true"><path d="M0 40H200" stroke="rgba(239,232,216,.15)"/><path d="M0 40 Q10 28 20 40 T40 40 T60 40 T80 40 T100 40 Q110 14 120 40 T140 40 Q150 10 160 40 T180 40 Q190 8 200 40" fill="none" stroke="#1fa2d6" stroke-width="2.4"/><circle cx="190" cy="14" r="5" fill="#e4572e"/></svg><span class="mono">сервисная служба</span><h3>Вибрация и износ</h3><p>Рост вибрации виден заранее, ремонт планируют до поломки.</p></div>
+<div class="card role" data-r style="--i:3"><svg viewBox="0 0 200 80" aria-hidden="true"><path d="M0 74H200" stroke="rgba(239,232,216,.15)"/><rect x="10" y="40" width="26" height="34" rx="3" fill="rgba(239,232,216,.25)"/><rect x="58" y="24" width="26" height="50" rx="3" fill="rgba(239,232,216,.25)"/><rect x="106" y="32" width="26" height="42" rx="3" fill="rgba(239,232,216,.25)"/><rect x="154" y="12" width="26" height="62" rx="3" fill="#1fa2d6"/></svg><span class="mono">руководство</span><h3>Отчёты по площадкам</h3><p>Выработка, простои и KPI без доступа к управлению.</p></div>
 </div>
+
 </div></section>
 
 <section id="faq"><div class="wrap faq">
 <h2 class="split">Частые вопросы</h2>
 <div>
-<details open><summary>Можно ли взломать дата-диод?</summary><p>Сам канал взломать нельзя: у него физически нет обратного пути, и никакая программа его не создаст. Но диод защищает только этот канал. Если рядом остался Wi-Fi, общий свитч или флешки, их закрывают отдельно. И компьютер внутри завода тоже нужно защищать как обычно.</p></details>
-<details><summary>Можно ли через диод управлять заводом?</summary><p>Нет, и в этом весь смысл. Через диод можно только смотреть. Команды оборудованию отдают изнутри заводской сети.</p></details>
-<details><summary>Что будет, если пакет потеряется?</summary><p>Переспросить нельзя, поэтому потери закладывают заранее. Сообщения нумеруют, файлы отправляют с контрольной суммой и повтором, а очередь Kafka сглаживает всплески нагрузки.</p></details>
+<details open><summary>Можно ли взломать дата-диод?</summary><p>Обойти физику диода и отправить данные в обратную сторону нельзя: в приёмнике физически нет передатчика, и никакая программа его не создаст. Но диод защищает только этот канал. Серверы-посредники, Wi-Fi, флешки и внутреннюю сеть завода всё равно нужно защищать стандартными средствами ИБ. Атака на посредников может, например, остановить передачу данных, но не откроет путь внутрь.</p></details>
+<details><summary>Можно ли через диод управлять заводом?</summary><p>Нет. В схеме мониторинга данные идут только наружу, и команду оборудованию через диод отправить нельзя. Управление ведётся изнутри заводской сети. Если предприятию нужен удалённый доступ, это отдельная задача и отдельный защищённый канал, который диод не заменяет.</p></details>
+<details><summary>Что будет, если пакет потеряется?</summary><p>Переспросить нельзя, поэтому защиту от потерь закладывают заранее: пакеты нумеруют, добавляют избыточные коды восстановления (FEC) и дублируют отправку, а буферная очередь на входе сглаживает всплески трафика, чтобы приёмник не захлебнулся. В конце контрольная сумма проверяет, что файл собрался без ошибок.</p></details>
+<details><summary>Как обновляется ПО диода?</summary><p>Через сам диод обновление внутрь не пройдёт, поэтому две стороны обновляют по-разному. Компьютер-приёмник в сети предприятия обновляют как обычный сервер. Компьютер-отправитель на заводе обновляют только изнутри заводской сети: пакеты сначала проверяют на тестовом стенде, сверяют подпись и контрольную сумму, затем переносят по регламенту заводского обновления. Версии ОС и программ фиксируют и обновляют плановыми окнами с возможностью отката.</p></details>
 <details><summary>Чем это лучше полной изоляции сети?</summary><p>При полной изоляции (air gap) данные переносят вручную, на флешках. Это медленно, и флешка сама может занести вирус. Диод даёт живой поток данных, а внутрь по-прежнему ничего не попадает.</p></details>
 <details><summary>Где используют дата-диоды?</summary><p>Там, где цена ошибки очень высока: электростанции, включая атомные, нефтегаз, водоканалы, железные дороги, оборонные сети.</p></details>
-<details><summary>Из чего собран прототип?</summary><p>Два стандартных промышленных компьютера, оптические адаптеры и одно волокно между ними. На каждом компьютере открытый софт: Ubuntu, Docker, Kafka, godiode для файлов. Поверх работают сервисы, которые забирают данные с оборудования и отдают их потребителям.</p></details>
+<details><summary>Из чего собран прототип?</summary><p>Два стандартных промышленных компьютера и оптические адаптеры, которые передают свет только в одну сторону. На каждом компьютере открытый софт: Ubuntu, Docker, godiode для файлов. Поверх работают сервисы, которые забирают данные с оборудования и отдают их потребителям.</p></details>
 </div>
-</div></section>
-
-<section class="final" style="padding-top:40px"><div class="wrap">
-<h2 class="split">Видеть всё. <span class="lime">Не пускать никого.</span></h2>
-<div class="cta" data-r><a class="btn mag" href="#top">Наверх</a><a class="btn lime mag" href="#model">Ещё раз атаковать модель</a></div>
 </div></section>
 
 <footer><div class="wrap fgrid">
@@ -519,104 +599,125 @@ $$('.vlist button').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;const go=()=>
 const phone=$('.phone');
 $$('.to-video').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();nav.classList.add('hide');navHidden=true;phone.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});history.replaceState(null,'','#video')}));
 
-/* ---------- LIVE MODEL (canvas) ---------- */
-const cv=$('#hero'),cx=cv.getContext('2d'),fig=$('#heroFig'),status=$('#status');
-let W=0,H=0,paused=false,last=performance.now(),clock=0,nextData=0,nextAtk=4,resetAt=0,packets=[],bursts=[],bars=[.35,.5,.42,.6,.55,.7,.48],flash=0,visible=true;
+/* ---------- LIVE MODEL (canvas): trust zones ---------- */
+const cv=$('#hero'),cx=cv.getContext('2d'),fig=$('#heroInner'),status=$('#status');
+let W=0,H=0,paused=false,last=performance.now(),clock=0,nextData=0,nextAtk=5,resetAt=0,packets=[],bursts=[],bars=[.35,.5,.42,.6,.55,.7,.48,.52],flash=0,visible=true;
 const sizeHero=()=>{const d=Math.min(devicePixelRatio||1,1.75);W=fig.clientWidth;H=fig.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);drawHero()};
 new ResizeObserver(sizeHero).observe(fig);
 let heroRaf=0;new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!RM&&!heroRaf){last=performance.now();heroRaf=requestAnimationFrame(loop)}}).observe(fig);
-const geo=()=>{const n=W<620,cy=H*(n?.6:.6),bw=Math.min(200,W*(n?.2:.17)),bh=bw*.62;return{n,cy,bw,bh,cA:W*(n?.31:.33),cB:W*(n?.69:.67),src:{x:W*(n?.09:.1),y:cy},dst:{x:W*(n?.915:.9),y:cy},net:{x:W*(n?.84:.86),y:H*.2}}};
+const ZONES=[
+{t:'Полевой уровень',s:'турбина, датчики',lv:'доверие: высшее',f:.19,c:'rgba(31,162,214,.11)',lc:C.lime},
+{t:'Контроллеры',s:'PLC',lv:'доверие: высшее',f:.13,c:'rgba(31,162,214,.09)',lc:C.lime},
+{t:'SCADA',s:'операторская',lv:'доверие: высокое',f:.14,c:'rgba(31,162,214,.07)',lc:C.lime},
+{t:'Дата-диод',s:'граница сетей',lv:'одно направление',f:.2,c:'rgba(239,232,216,.035)',lc:C.ink},
+{t:'Сеть предприятия',s:'сервер, дашборды',lv:'доверие: среднее',f:.19,c:'rgba(239,232,216,.025)',lc:C.mut},
+{t:'Интернет',s:'недоверенная сеть',lv:'доверия нет',f:.15,c:'rgba(228,87,46,.07)',lc:C.red}];
+const geo=()=>{const pad=10,gap=6,top=14,bot=14,avail=W-pad*2-gap*(ZONES.length-1);let x=pad;const z=ZONES.map(o=>{const w=avail*o.f,r={...o,x,w,y:top,h:H-top-bot,cx:x+w/2};x+=w+gap;return r});
+const cy=H*.58,s=Math.min(1,H/460);const d=z[3];
+return{z,cy,s,tur:{x:z[0].cx,y:cy},plc:{x:z[1].cx,y:cy},sca:{x:z[2].cx,y:cy},snd:{x:d.x+d.w*.24,y:cy},rcv:{x:d.x+d.w*.76,y:cy},bw:Math.min(84,d.w*.36)*1,ent:{x:z[4].cx,y:cy},srv:{x:z[4].cx,y:cy+92*s},net:{x:z[5].cx,y:H*.36}}};
 const pathPt=(pts,t)=>{let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);seg.push(d);L+=d}let d=t*L;for(let i=0;i<seg.length;i++){if(d<=seg[i]){const k=seg[i]?d/seg[i]:0;return{x:lerp(pts[i].x,pts[i+1].x,k),y:lerp(pts[i].y,pts[i+1].y,k),i}}d-=seg[i]}return{...pts[pts.length-1],i:seg.length-1}};
-const dataPath=g=>[g.src,{x:g.cA-g.bw/2,y:g.cy},{x:g.cA+g.bw/2,y:g.cy},{x:g.cB-g.bw/2,y:g.cy},{x:g.cB+g.bw/2,y:g.cy},g.dst];
-const atkPath=g=>[g.net,{x:g.cB+g.bw*.1,y:g.cy-g.bh/2-4},{x:g.cB-g.bw/2+6,y:g.cy}];
+const dataPath=g=>[{x:g.tur.x+50*g.s,y:g.cy},g.plc,g.sca,{x:g.snd.x-g.bw/2,y:g.cy},{x:g.snd.x+g.bw/2,y:g.cy},{x:g.rcv.x-g.bw/2,y:g.cy},{x:g.rcv.x+g.bw/2,y:g.cy},g.ent];
+const atkPath=g=>[g.net,g.ent,{x:g.rcv.x+g.bw/2,y:g.cy},{x:g.rcv.x-g.bw/2+4,y:g.cy}];
 const sendData=()=>packets.push({k:'d',t:0,v:.4+Math.random()*.5});
-const attack=()=>{nextAtk=clock+14;packets.push({k:'a',t:0});status.textContent='Атака из интернета: вирус пытается пройти через Catcher на завод…';status.classList.remove('alert')};
+const attack=()=>{nextAtk=clock+15;packets.push({k:'a',t:0});status.textContent='Атака из интернета: вирус захватывает сервер предприятия и пытается пройти через Receiver в заводскую сеть…';status.classList.remove('alert')};
 const bP=$('#bPause');const togglePause=()=>{paused=!paused;bP.textContent=paused?'Продолжить':'Пауза';bP.setAttribute('aria-pressed',paused);last=performance.now()};
 $('#bSend').onclick=()=>{sendData();if(paused)togglePause()};$('#bAtk').onclick=()=>{attack();if(paused)togglePause()};bP.onclick=togglePause;
 const font=(w,s)=>`${w} ${s}px Onest,system-ui,sans-serif`;
-const drawBox=(c,x,y,w,h,label,sub)=>{c.save();c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.ellipse(x,y+h/2+10,w*.55,9,0,0,7);c.fill();
-const g=c.createLinearGradient(0,y-h/2,0,y+h/2);g.addColorStop(0,'#55606a');g.addColorStop(1,'#2a3138');c.fillStyle=g;rr(c,x-w/2,y-h/2,w,h,9);c.fill();
-const fins=9;for(let i=0;i<fins;i++){const fx=x-w/2+w*.06+i*(w*.88/fins);const fg=c.createLinearGradient(fx,0,fx+w*.06,0);fg.addColorStop(0,'#a3acb4');fg.addColorStop(1,'#68727b');c.fillStyle=fg;rr(c,fx,y-h/2-h*.06,w*.88/fins*.62,h*.42,2);c.fill()}
-c.fillStyle='#1a2027';rr(c,x-w/2+8,y+h*.1,w-16,h*.3,5);c.fill();
-for(let i=0;i<3;i++){c.fillStyle=i===0?C.lime:'rgba(239,232,216,.25)';c.beginPath();c.arc(x+w/2-18-i*12,y+h*.25,2.8,0,7);c.fill()}c.restore();
-c.fillStyle=C.ink;c.textAlign='center';c.font=font(700,W<620?13:15);c.fillText(label,x,y+h/2+26);c.fillStyle=C.mut;c.font=font(500,W<620?12:13);c.fillText(sub,x,y+h/2+44)};
-const turbine=(c,x,y,r,a)=>{c.save();c.translate(x,y);c.strokeStyle=C.ink;c.globalAlpha=.85;c.lineWidth=2;c.beginPath();c.arc(0,0,r,0,7);c.stroke();c.rotate(a);c.fillStyle=C.ink;for(let i=0;i<6;i++){c.rotate(Math.PI/3);c.beginPath();c.ellipse(r*.48,0,r*.42,r*.13,.4,0,7);c.fill()}c.globalAlpha=1;c.beginPath();c.arc(0,0,r*.17,0,7);c.fillStyle=C.lime;c.shadowColor=C.lime;c.shadowBlur=12;c.fill();c.restore()};
-const skyline=(c,g)=>{const base=g.cy-g.bh/2-40;if(base<80)return;c.save();c.fillStyle=C.ink;c.globalAlpha=.06;
-[[.04,.1,.42],[.12,.035,.75],[.17,.09,.5],[.27,.11,.36],[.39,.06,.58]].forEach(([x,w,h])=>{const hh=(base-64)*h;c.beginPath();c.roundRect(W*x,base-hh,W*w,hh,[6,6,0,0]);c.fill()});
-for(let i=0;i<5;i++){const k=((clock*.12+i/5)%1),hh=(base-64)*.75;c.globalAlpha=.06*(1-k);c.beginPath();c.arc(W*.145+k*30,base-hh-8-k*40,6+k*14,0,7);c.fill()}
-c.globalAlpha=.06;[[.56,.07,.45],[.64,.05,.7],[.7,.08,.38],[.79,.06,.55],[.86,.1,.28],[.95,.04,.5]].forEach(([x,w,h])=>c.fillRect(W*x,base-(base-64)*h,W*w,(base-64)*h));
-c.globalAlpha=.18;c.fillRect(0,base,W,1);c.restore()};
+const metal=(c,y0,y1)=>{const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#7d8892');g.addColorStop(.5,'#4b555f');g.addColorStop(1,'#2b3239');return g};
+const label=(c,x,y,a,b)=>{c.textAlign='center';c.fillStyle=C.ink;c.font=font(700,14);c.fillText(a,x,y);if(b){c.fillStyle=C.mut;c.font=font(500,12.5);c.fillText(b,x,y+18)}};
+const drawBox=(c,x,y,w,h,name,sub)=>{c.save();c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.ellipse(x,y+h/2+8,w*.55,7,0,0,7);c.fill();
+c.fillStyle=metal(c,y-h/2,y+h/2);rr(c,x-w/2,y-h/2,w,h,9);c.fill();
+for(let i=0;i<8;i++){const fx=x-w/2+w*.07+i*(w*.86/8);c.fillStyle='#8f99a2';rr(c,fx,y-h/2-h*.08,w*.86/8*.6,h*.4,2);c.fill()}
+c.fillStyle='#1a2027';rr(c,x-w/2+7,y+h*.08,w-14,h*.3,5);c.fill();c.fillStyle=C.lime;c.beginPath();c.arc(x+w/2-15,y+h*.23,2.8,0,7);c.fill();c.restore();label(c,x,y+h/2+28,name,sub)};
+/* industrial steam turbine with generator */
+const turbineInd=(c,x,y,s)=>{c.save();c.translate(x,y);c.scale(s,s);
+c.fillStyle='#232a31';rr(c,-62,34,124,9,3);c.fill();
+c.fillStyle='#5b656e';c.fillRect(-52,-50,10,26);c.fillRect(-52,-56,36,10);
+c.fillStyle=metal(c,-40,34);c.beginPath();c.moveTo(-58,-18);c.lineTo(4,-34);c.lineTo(4,30);c.lineTo(-58,18);c.closePath();c.fill();c.strokeStyle='#9aa4ac';c.lineWidth=1;c.stroke();
+c.strokeStyle='#1a2027';c.lineWidth=2;c.beginPath();c.moveTo(-58,0);c.lineTo(4,-2);c.stroke();c.lineWidth=1.2;for(const k of[-42,-26,-10]){c.beginPath();c.moveTo(k,-24+(k+58)*-.1);c.lineTo(k,22-(k+58)*-.1);c.stroke()}
+c.fillStyle='#8a949d';c.fillRect(4,-4,14,8);
+c.fillStyle=metal(c,-26,26);rr(c,18,-26,44,52,7);c.fill();c.strokeStyle='#9aa4ac';c.stroke();c.strokeStyle='rgba(26,32,39,.7)';c.lineWidth=2;for(let i=0;i<5;i++){c.beginPath();c.moveTo(25+i*8,-20);c.lineTo(25+i*8,20);c.stroke()}
+c.save();c.translate(11,0);c.rotate(clock*6);c.strokeStyle=C.lime;c.lineWidth=2;c.beginPath();c.moveTo(-6,0);c.lineTo(6,0);c.moveTo(0,-6);c.lineTo(0,6);c.stroke();c.restore();
+for(const [sx,sy,ph] of [[-30,-40,0],[40,-36,.5]]){c.globalAlpha=.4+.6*Math.abs(Math.sin(clock*3+ph*6));c.fillStyle=C.lime;c.beginPath();c.arc(sx,sy,3.5,0,7);c.fill()}c.globalAlpha=1;c.restore()};
+const plcRack=(c,x,y,s)=>{const w=74*s,h=58*s;c.fillStyle='#161c22';rr(c,x-w/2,y-h/2,w,h,7);c.fill();c.strokeStyle='rgba(239,232,216,.35)';c.lineWidth=1.2;c.stroke();
+for(let i=0;i<5;i++){const mx=x-w/2+6*s+i*(w-12*s)/5;c.fillStyle='#2a3138';rr(c,mx,y-h/2+7*s,(w-12*s)/5-3,h-14*s,2);c.fill();c.fillStyle=(i===1||i===3)&&Math.sin(clock*7+i)>0?'rgba(91,209,111,.3)':'#5bd16f';c.beginPath();c.arc(mx+((w-12*s)/5-3)/2,y-h/2+13*s,2.4,0,7);c.fill()}};
+const scada=(c,x,y,s)=>{const w=86*s,h=58*s;c.fillStyle='#2a3138';c.fillRect(x-4,y+h/2,8,12*s);c.fillRect(x-18*s,y+h/2+12*s,36*s,4);
+c.fillStyle='#161c22';rr(c,x-w/2,y-h/2,w,h,6);c.fill();c.strokeStyle='rgba(239,232,216,.45)';c.lineWidth=1.4;c.stroke();
+c.strokeStyle=C.lime;c.lineWidth=1.6;c.beginPath();c.moveTo(x-w/2+10,y+4);c.lineTo(x-8,y+4);c.lineTo(x-8,y-12);c.lineTo(x+w/2-12,y-12);c.stroke();
+c.fillStyle='#5bd16f';c.beginPath();c.arc(x-8,y+4,4,0,7);c.fill();c.fillStyle=C.ink;c.globalAlpha=.6;c.fillRect(x+6,y+6,22*s,8);c.globalAlpha=1};
+const entDash=(c,x,y,s)=>{const w=104*s,h=68*s,dx=x-w/2,dy=y-h/2;c.fillStyle='#161c22';rr(c,dx,dy,w,h,7);c.fill();c.strokeStyle='rgba(239,232,216,.5)';c.lineWidth=1.4;c.stroke();
+const bw=(w-16)/bars.length;bars.forEach((b,i)=>{c.fillStyle=i===bars.length-1?C.lime:C.ink;c.globalAlpha=i===bars.length-1?1:.7;c.fillRect(dx+8+i*bw,dy+h-7-b*(h-16),bw*.7,b*(h-16))});c.globalAlpha=1};
+const server=(c,x,y,s)=>{const w=60*s,h=46*s;c.fillStyle='#161c22';rr(c,x-w/2,y-h/2,w,h,5);c.fill();c.strokeStyle='rgba(239,232,216,.35)';c.lineWidth=1.2;c.stroke();for(let i=0;i<3;i++){c.fillStyle='#2a3138';rr(c,x-w/2+5,y-h/2+5+i*(h-10)/3,w-10,(h-10)/3-3,2);c.fill();c.fillStyle=Math.sin(clock*5+i*2)>0?C.lime:'rgba(31,162,214,.3)';c.beginPath();c.arc(x+w/2-10,y-h/2+5+i*(h-10)/3+((h-10)/3-3)/2,2,0,7);c.fill()}};
+const globe=(c,x,y,r)=>{c.save();c.strokeStyle='rgba(239,232,216,.6)';c.lineWidth=1.5;c.fillStyle='#161c22';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();c.beginPath();c.ellipse(x,y,r*.45,r,0,0,7);c.moveTo(x-r,y);c.lineTo(x+r,y);c.stroke();c.restore()};
 const drawHero=()=>{if(!W)return;const c=cx,g=geo();c.clearRect(0,0,W,H);
-c.fillStyle='rgba(31,162,214,.035)';c.fillRect(0,0,W/2,H);c.fillStyle='rgba(239,232,216,.025)';c.fillRect(W/2,0,W/2,H);
-c.save();c.setLineDash([2,8]);c.strokeStyle='rgba(31,162,214,.45)';c.lineWidth=2;c.beginPath();c.moveTo(W/2,0);c.lineTo(W/2,H);c.stroke();c.restore();
-c.textAlign='left';c.fillStyle=C.ink;c.font=font(700,g.n?13:15);c.fillText(g.n?'Завод':'Завод · сеть OT',18,30);c.textAlign='right';c.fillText(g.n?'Офис, облако':'Офис и облако · сеть IT',W-18,30);
-c.font=font(500,g.n?12:13);c.fillStyle=C.mut;c.textAlign='left';c.fillText('защищаем',18,48);c.textAlign='right';c.fillText('сюда идут данные',W-18,48);
-skyline(c,g);
-c.strokeStyle='rgba(239,232,216,.25)';c.lineWidth=2;c.beginPath();c.moveTo(g.src.x,g.cy);c.lineTo(g.cA-g.bw/2,g.cy);c.moveTo(g.cB+g.bw/2,g.cy);c.lineTo(g.dst.x-28,g.cy);c.stroke();
-c.setLineDash([5,6]);c.beginPath();c.moveTo(g.net.x,g.net.y+16);c.lineTo(g.cB+g.bw*.1,g.cy-g.bh/2-4);c.stroke();c.setLineDash([]);
-const fx0=g.cA+g.bw/2,fx1=g.cB-g.bw/2;c.lineCap='round';c.strokeStyle='rgba(31,162,214,.18)';c.lineWidth=12;c.beginPath();c.moveTo(fx0,g.cy);c.lineTo(fx1,g.cy);c.stroke();c.strokeStyle=C.lime;c.lineWidth=2.5;c.shadowColor=C.lime;c.shadowBlur=14;c.stroke();c.shadowBlur=0;
-for(let i=0;i<5;i++){const p=(clock*.55+i/5)%1;c.fillStyle=`rgba(255,255,255,${.95-p*.4})`;c.beginPath();c.arc(lerp(fx0,fx1,p),g.cy,2.6,0,7);c.fill()}
-{const t=g.n?'1 волокно':'TX → одно волокно → RX',mx=(fx0+fx1)/2;c.font=font(600,g.n?12:13);const tw=c.measureText(t).width+18;c.fillStyle='rgba(10,13,17,.85)';rr(c,mx-tw/2,g.cy+14,tw,24,12);c.fill();c.strokeStyle='rgba(31,162,214,.4)';c.lineWidth=1;c.stroke();c.fillStyle=C.lime;c.textAlign='center';c.fillText(t,mx,g.cy+30)}
-turbine(c,g.src.x,g.cy,g.n?19:26,clock*3);c.fillStyle=C.mut;c.font=font(500,g.n?12:13);c.textAlign='center';c.fillText('турбина',g.src.x,g.cy+(g.n?40:50));
-const dw=g.n?44:66,dh=g.n?36:50,dx=g.dst.x-dw/2,dy=g.cy-dh/2;c.fillStyle='#161c22';rr(c,dx,dy,dw,dh,7);c.fill();c.strokeStyle='rgba(239,232,216,.5)';c.lineWidth=1.5;c.stroke();
-bars.forEach((b,i)=>{const w2=(dw-12)/bars.length;c.fillStyle=i===bars.length-1?C.lime:C.ink;c.globalAlpha=i===bars.length-1?1:.75;c.fillRect(dx+6+i*w2,dy+dh-5-b*(dh-12),w2*.7,b*(dh-12))});c.globalAlpha=1;
-c.fillStyle=C.mut;c.fillText('графики',g.dst.x,g.cy+(g.n?40:50));
-c.save();c.translate(g.net.x,g.net.y);c.fillStyle='#161c22';c.strokeStyle='rgba(239,232,216,.6)';c.lineWidth=1.5;c.beginPath();c.arc(-12,4,11,Math.PI*.5,Math.PI*1.5);c.arc(0,-4,14,Math.PI,0);c.arc(14,4,10,Math.PI*1.5,Math.PI*.5);c.closePath();c.fill();c.stroke();c.restore();
-c.fillStyle=C.mut;c.textAlign='right';c.fillText('интернет',g.net.x-30,g.net.y+5);c.textAlign='center';
-drawBox(c,g.cA,g.cy,g.bw,g.bh,'Caster','отправитель');drawBox(c,g.cB,g.cy,g.bw,g.bh,'Catcher','получатель');
-for(const p of packets){if(p.k==='d'){const q=pathPt(dataPath(g),ease(Math.min(p.t,1)));if(q.i===1||q.i===3)continue;const inF=q.i===2;c.save();c.fillStyle=inF?'#fff':C.lime;c.shadowColor=C.lime;c.shadowBlur=inF?22:10;c.beginPath();c.arc(q.x,q.y,inF?5.5:4.5,0,7);c.fill();c.restore()}
-else{const q=pathPt(atkPath(g),Math.min(p.t,1));c.save();c.translate(q.x,q.y);c.rotate(clock*4);c.fillStyle=C.red;c.shadowColor=C.red;c.shadowBlur=16;for(let i=0;i<8;i++){c.rotate(Math.PI/4);c.fillRect(-1.5,5,3,5)}c.beginPath();c.arc(0,0,6.5,0,7);c.fill();c.restore()}}
+g.z.forEach((z,i)=>{c.fillStyle=z.c;rr(c,z.x,z.y,z.w,z.h,16);c.fill();c.fillStyle=z.lc;c.globalAlpha=.8;rr(c,z.x+14,z.y+12,26,4,2);c.fill();c.globalAlpha=1;
+c.textAlign='left';c.fillStyle=C.ink;c.font=font(700,14);c.fillText(z.t,z.x+14,z.y+38);c.fillStyle=C.mut;c.font=font(500,12.5);c.fillText(z.s,z.x+14,z.y+56);c.fillStyle=z.lc;c.font='500 11.5px "JetBrains Mono",monospace';c.fillText(z.lv,z.x+14,z.y+z.h-14)});
+{const a=g.z[0],b=g.z[2];c.strokeStyle='rgba(31,162,214,.5)';c.lineWidth=1.5;c.setLineDash([4,6]);rr(c,a.x+2,a.y+2,b.x+b.w-a.x-4,a.h-4,15);c.stroke();c.setLineDash([]);{const t='Заводская сеть · OT',mx=(a.x+b.x+b.w)/2,my=H*.3;c.font=font(700,13);const tw=c.measureText(t).width+24;c.fillStyle='rgba(10,13,17,.9)';rr(c,mx-tw/2,my-15,tw,30,15);c.fill();c.strokeStyle='rgba(31,162,214,.6)';c.lineWidth=1.2;c.stroke();c.fillStyle=C.lime;c.textAlign='center';c.fillText(t,mx,my+5)}}
+c.strokeStyle='rgba(239,232,216,.25)';c.lineWidth=2;c.beginPath();c.moveTo(g.tur.x+50*g.s,g.cy);c.lineTo(g.snd.x-g.bw/2,g.cy);c.moveTo(g.rcv.x+g.bw/2,g.cy);c.lineTo(g.ent.x,g.cy);c.moveTo(g.ent.x,g.cy);c.lineTo(g.srv.x,g.srv.y);c.stroke();
+c.setLineDash([5,6]);c.beginPath();c.moveTo(g.net.x,g.net.y+26);c.lineTo(g.ent.x+40*g.s,g.cy-20);c.stroke();c.setLineDash([]);
+const fx0=g.snd.x+g.bw/2,fx1=g.rcv.x-g.bw/2;c.lineCap='round';c.strokeStyle='rgba(31,162,214,.18)';c.lineWidth=12;c.beginPath();c.moveTo(fx0,g.cy);c.lineTo(fx1,g.cy);c.stroke();c.strokeStyle=C.lime;c.lineWidth=2.5;c.shadowColor=C.lime;c.shadowBlur=14;c.stroke();c.shadowBlur=0;
+for(let i=0;i<4;i++){const p=(clock*.6+i/4)%1;c.fillStyle=`rgba(255,255,255,${.95-p*.4})`;c.beginPath();c.arc(lerp(fx0,fx1,p),g.cy,2.4,0,7);c.fill()}
+{const t='TX → RX',mx=(fx0+fx1)/2;c.font=font(600,12);const tw=c.measureText(t).width+16;c.fillStyle='rgba(10,13,17,.85)';rr(c,mx-tw/2,g.cy+12,tw,22,11);c.fill();c.strokeStyle='rgba(31,162,214,.4)';c.lineWidth=1;c.stroke();c.fillStyle=C.lime;c.textAlign='center';c.fillText(t,mx,g.cy+27)}
+for(const p of packets){if(p.k!=='d')continue;const q=pathPt(dataPath(g),ease(Math.min(p.t,1)));const inF=q.i===4;c.save();c.fillStyle=inF?'#fff':C.lime;c.shadowColor=C.lime;c.shadowBlur=inF?20:10;c.beginPath();c.arc(q.x,q.y,inF?5:4.2,0,7);c.fill();c.restore()}
+turbineInd(c,g.tur.x,g.cy,g.s*.95);label(c,g.tur.x,g.cy+70*g.s,'Турбина','датчики, приводы');
+plcRack(c,g.plc.x,g.cy,g.s);label(c,g.plc.x,g.cy+58*g.s,'PLC','управление');
+scada(c,g.sca.x,g.cy,g.s);label(c,g.sca.x,g.cy+66*g.s,'SCADA','сервер истории');
+const bh=g.bw*.62;drawBox(c,g.snd.x,g.cy,g.bw,bh,'Sender','TX');drawBox(c,g.rcv.x,g.cy,g.bw,bh,'Receiver','RX');
+entDash(c,g.ent.x,g.cy,g.s);c.fillStyle=C.mut;c.font=font(500,12.5);c.textAlign='center';c.fillText('дашборды',g.ent.x,g.cy-44*g.s);
+server(c,g.srv.x,g.srv.y,g.s);label(c,g.srv.x,g.srv.y+44*g.s,'Сервер','предприятия');
+globe(c,g.net.x,g.net.y,22);label(c,g.net.x,g.net.y+46,'Интернет','');
+for(const p of packets){if(p.k!=='a')continue;const q=pathPt(atkPath(g),Math.min(p.t,1));c.save();c.translate(q.x,q.y);c.rotate(clock*4);c.fillStyle=C.red;c.shadowColor=C.red;c.shadowBlur=16;for(let i=0;i<8;i++){c.rotate(Math.PI/4);c.fillRect(-1.5,5,3,5)}c.beginPath();c.arc(0,0,6.5,0,7);c.fill();c.restore()}
 for(const b of bursts){const k=b.t;c.strokeStyle=C.red;c.lineWidth=2.5;c.globalAlpha=Math.max(0,1-k);c.beginPath();c.arc(b.x,b.y,8+k*28,0,7);c.stroke();c.globalAlpha=Math.min(1,Math.max(0,(1.6-k)*2));
-if(c.globalAlpha>0){const s=g.n?'✕ назад нельзя':'✕ у приёмника нет передатчика';c.font=font(700,g.n?12:14);const tw=c.measureText(s).width+20,tx=b.x-8,ty=b.y-42;c.fillStyle=C.red;rr(c,tx-tw/2,ty-17,tw,28,14);c.fill();c.fillStyle='#fff';c.fillText(s,tx,ty+2)}c.globalAlpha=1}
-if(flash>0){c.fillStyle=`rgba(228,87,46,${flash*.1})`;c.fillRect(W/2,0,W/2,H)}};
-const step=dt=>{clock+=dt;if(clock>nextData){sendData();nextData=clock+.75}
-for(const p of packets){p.t+=dt/(p.k==='d'?3.2:1.6);if(p.k==='a'&&p.t>=1&&!p.done){p.done=true;const g=geo();bursts.push({x:g.cB-g.bw/2+6,y:g.cy,t:0});flash=1;resetAt=clock+5;status.textContent='Вирус упёрся в диод. Обратного провода нет, до завода не дошло ни одного бита.';status.classList.add('alert')}
+if(c.globalAlpha>0){const s='✕ у приёмника нет передатчика';c.font=font(700,13);const tw=c.measureText(s).width+20,tx=(g.snd.x+g.rcv.x)/2,ty=b.y-60;c.fillStyle=C.red;rr(c,tx-tw/2,ty-17,tw,28,14);c.fill();c.fillStyle='#fff';c.textAlign='center';c.fillText(s,tx,ty+2)}c.globalAlpha=1}
+if(flash>0){const z=g.z;c.fillStyle=`rgba(228,87,46,${flash*.12})`;c.fillRect(z[4].x,0,z[5].x+z[5].w-z[4].x,H)}};
+const step=dt=>{clock+=dt;if(clock>nextData){sendData();nextData=clock+.8}
+for(const p of packets){p.t+=dt/(p.k==='d'?4:2.2);if(p.k==='a'&&p.t>=1&&!p.done){p.done=true;const g=geo();bursts.push({x:g.rcv.x-g.bw/2+4,y:g.cy,t:0});flash=1;resetAt=clock+5;status.textContent='Вирус упёрся в дата-диод. У Receiver нет передатчика, до заводской сети не дошло ни одного бита.';status.classList.add('alert')}
 if(p.k==='d'&&p.t>=1&&!p.done){p.done=true;bars.push(p.v);bars.shift()}}
 packets=packets.filter(p=>!(p.done&&(p.k==='d'||p.t>1)));for(const b of bursts)b.t+=dt*.7;bursts=bursts.filter(b=>b.t<1.6);flash=Math.max(0,flash-dt*1.5);
 if(clock>nextAtk&&!packets.some(p=>p.k==='a')&&!bursts.length)attack();
-if(resetAt&&clock>resetAt){resetAt=0;status.classList.remove('alert');status.textContent='Показания снова идут в офис как обычно. Можно атаковать ещё раз.'}};
+if(resetAt&&clock>resetAt){resetAt=0;status.classList.remove('alert');status.textContent='Показания снова идут на сервер предприятия как обычно. Можно атаковать ещё раз.'}};
 const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(!visible){heroRaf=0;return}if(!paused){step(dt);drawHero()}heroRaf=requestAnimationFrame(loop)};
-if(RM){sendData();packets[0].t=.45;drawHero()}
+if(RM){sendData();packets[0].t=.5;drawHero()}
 document.fonts?.ready.then(()=>drawHero());
 
-/* ---------- PHILOSOPHY: valve vs pump ---------- */
-const tankSVG=(svg,kind)=>{const f=svg.parentElement,w=f.clientWidth,h=f.clientHeight;if(w<80||h<80)return;const tw=Math.min(130,w*.28),th=h*.52,ty=h*.3,lx=20,rx=w-20-tw,py=ty+th*.72;
-const tank=(x,label,lvl)=>`<rect x="${x}" y="${ty}" width="${tw}" height="${th}" rx="10" fill="none" stroke="${C.ink}" stroke-opacity=".55" stroke-width="2"/><rect x="${x+4}" y="${ty+th*(1-lvl)}" width="${tw-8}" height="${th*lvl-4}" rx="7" fill="${C.lime}" fill-opacity=".22"><animate attributeName="y" values="${ty+th*(1-lvl)};${ty+th*(1-lvl)-6};${ty+th*(1-lvl)}" dur="4s" repeatCount="indefinite"/></rect><text x="${x+tw/2}" y="${ty+th+28}" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="15" fill="${C.ink}">${label}</text>`;
-const x0=lx+tw,x1=rx,mx=(x0+x1)/2;let mid='';
-if(kind==='valve'){mid=`<path d="M${x0} ${py}H${x1}" stroke="#232b33" stroke-width="16"/><path d="M${x0} ${py}H${x1}" stroke="${C.lime}" stroke-width="5" stroke-dasharray="10 12" opacity=".9"><animate attributeName="stroke-dashoffset" values="0;-88;0" dur="5s" repeatCount="indefinite"/></path>
-<g transform="translate(${mx} ${py})"><path d="M-20 -14L0 0L-20 14ZM20 -14L0 0L20 14Z" fill="#182027" stroke="${C.ink}" stroke-width="2"/><path d="M0 0V-30" stroke="${C.ink}" stroke-width="2.5"/><ellipse cx="0" cy="-32" rx="16" ry="5" fill="none" stroke="${C.ink}" stroke-width="2.5"><animateTransform attributeName="transform" type="rotate" values="0;90;0" dur="5s" repeatCount="indefinite"/></ellipse></g>
-<text x="${mx}" y="${ty-16}" text-anchor="middle" font-size="13" font-weight="600" fill="${C.red}" font-family="Onest,sans-serif">⇄ туда и обратно</text>`}
-else{const top=ty-26;mid=`<path d="M${x0} ${py}H${mx-26}M${mx} ${py-26}V${top}H${x1-30}V${ty+20}" fill="none" stroke="#232b33" stroke-width="16" stroke-linejoin="round"/><path d="M${x0} ${py}H${mx-26}M${mx} ${py-26}V${top}H${x1-30}V${ty+20}" fill="none" stroke="${C.lime}" stroke-width="5" stroke-dasharray="10 12" stroke-linejoin="round"><animate attributeName="stroke-dashoffset" values="0;-44" dur="1s" repeatCount="indefinite"/></path>
-<path d="M${x1-38} ${ty+10}L${x1-30} ${ty+26}L${x1-22} ${ty+10}" fill="none" stroke="${C.lime}" stroke-width="3"/>
-<g transform="translate(${mx} ${py})"><circle r="26" fill="#182027" stroke="${C.ink}" stroke-width="2"/><g><path d="M0 -16A16 16 0 0 1 14 8" fill="none" stroke="${C.lime}" stroke-width="3"/><path d="M14 8l-8 -1M14 8l3 -8" stroke="${C.lime}" stroke-width="3" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="0;360" dur="2s" repeatCount="indefinite"/></g></g>
-<text x="${mx}" y="${top-14}" text-anchor="middle" font-size="13" font-weight="600" fill="${C.lime}" font-family="Onest,sans-serif">только OT → IT</text>`}
-svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=tank(lx,'OT',kind==='valve'?.6:.55)+tank(rx,'IT',kind==='valve'?.6:.75)+mid};
-const pv=$('#pValve'),pp=$('#pPump');new ResizeObserver(()=>{tankSVG(pv,'valve');tankSVG(pp,'pump')}).observe(pv.parentElement);
-const smilIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!v.pauseAnimations)return;e.isIntersecting?v.unpauseAnimations():v.pauseAnimations()}));[pv,pp].forEach(v=>smilIO.observe(v));
+const smilIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!v.pauseAnimations)return;e.isIntersecting?v.unpauseAnimations():v.pauseAnimations()}));
 
 /* ---------- PHYSICS ---------- */
 const ps=$('#phys'),pf=$('#physFig');let pmode='diode';
-const drawPhys=()=>{const w=pf.clientWidth,h=pf.clientHeight,n=w<480;const bw=n?92:130,bh=h*.62,y0=(h-bh)/2-8,xl=18,xr=w-18-bw,ya=y0+bh*.36,yb=y0+bh*.74,lx=xl+bw-20,rx=xr+20;ps.setAttribute('viewBox',`0 0 ${w} ${h}`);
-const dev=(x,t)=>`<rect x="${x}" y="${y0}" width="${bw}" height="${bh}" rx="14" fill="#161c22" stroke="${C.ink}" stroke-opacity=".35" stroke-width="1.5"/><text x="${x+bw/2}" y="${y0+26}" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="${n?12:14}" fill="${C.ink}">${t}</text>`;
+const F2='font-family="Onest,sans-serif"';
+const factory=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><text x="80" y="10" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="13" fill="${C.ink}">Заводская сеть</text>
+<path d="M6 120V70L34 54V70L62 54V70L90 54V120Z" fill="#232a31" stroke="rgba(239,232,216,.35)"/><rect x="16" y="84" width="12" height="10" fill="${C.lime}" opacity=".7"/><rect x="44" y="84" width="12" height="10" fill="${C.lime}" opacity=".4"/><rect x="72" y="84" width="12" height="10" fill="${C.lime}" opacity=".7"/>
+<rect x="96" y="30" width="12" height="90" fill="#2a3138" stroke="rgba(239,232,216,.3)"/>${RM?'':[0,1,2].map(i=>`<circle cx="102" cy="26" r="5" fill="${C.ink}" opacity="0"><animate attributeName="cy" values="26;0" dur="3s" begin="${i}s" repeatCount="indefinite"/><animate attributeName="r" values="5;12" dur="3s" begin="${i}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".18;0" dur="3s" begin="${i}s" repeatCount="indefinite"/></circle>`).join('')}
+<path d="M90 104H118" stroke="#5b656e" stroke-width="6"/><circle cx="136" cy="100" r="20" fill="#161c22" stroke="${C.ink}" stroke-opacity=".7" stroke-width="2"/><g transform="translate(136 100)"><g>${[0,60,120,180,240,300].map(a=>`<ellipse rx="8" ry="3" cx="9" transform="rotate(${a})" fill="${C.ink}" opacity=".85"/>`).join('')}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2.4s" repeatCount="indefinite"/></g><circle r="3.5" fill="${C.lime}"/></g></g>`;
+const office=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><text x="80" y="10" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="13" fill="${C.ink}">Сеть предприятия</text>
+<rect x="8" y="24" width="112" height="76" rx="8" fill="#161c22" stroke="rgba(239,232,216,.5)" stroke-width="1.5"/><path d="M18 88H110" stroke="rgba(239,232,216,.15)"/>
+<polyline fill="none" stroke="${C.lime}" stroke-width="2.4" points="18,80 32,70 46,74 60,56 74,62 88,46 102,52 110,40">${RM?'':`<animate attributeName="points" dur="3s" repeatCount="indefinite" values="18,80 32,70 46,74 60,56 74,62 88,46 102,52 110,40;18,76 32,74 46,62 60,66 74,50 88,56 102,40 110,46;18,80 32,70 46,74 60,56 74,62 88,46 102,52 110,40"/>`}</polyline>
+<text x="18" y="42" font-family="JetBrains Mono,monospace" font-size="10" fill="${C.mut}">турбина 1</text><rect x="58" y="100" width="12" height="10" fill="#2a3138"/><rect x="44" y="110" width="40" height="4" rx="2" fill="#2a3138"/>
+<rect x="128" y="52" width="32" height="62" rx="4" fill="#161c22" stroke="rgba(239,232,216,.35)"/>${[0,1,2].map(i=>`<rect x="132" y="${58+i*18}" width="24" height="12" rx="2" fill="#2a3138"/><circle cx="151" cy="${64+i*18}" r="2" fill="${C.lime}">${RM?'':`<animate attributeName="opacity" values="1;.2;1" dur="${.8+i*.3}s" repeatCount="indefinite"/>`}</circle>`).join('')}</g>`;
+const drawPhys=()=>{const w=pf.clientWidth,h=pf.clientHeight,n=w<480;if(w<80)return;const bw=n?104:150,y0=h*.48,bh=h*.38,xl=14,xr=w-14-bw,ya=y0+bh*.44,yb=y0+bh*.78,lx=xl+bw-20,rx=xr+20;ps.setAttribute('viewBox',`0 0 ${w} ${h}`);
+const sh=y0-20,k=Math.min((bw+20)/165,sh/125);
+const dev=(x,t)=>`<rect x="${x}" y="${y0}" width="${bw}" height="${bh}" rx="14" fill="#161c22" stroke="${C.ink}" stroke-opacity=".35" stroke-width="1.5"/><text x="${x+bw/2}" y="${y0+24}" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="${n?12:13}" fill="${C.ink}">${t}</text>`;
 const port=(x,y,tx,on)=>`<g opacity="${on?1:.25}"><rect x="${x-26}" y="${y-14}" width="52" height="28" rx="7" fill="${tx?C.lime:'#0a0d11'}" stroke="${tx?C.lime:C.ink}" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="${tx?'#0a0d11':C.ink}">${tx?'TX':'RX'}</text></g>`;
-const fib=(y,dir,on)=>{const a=lx+26,b=rx-26;if(!on)return `<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="${C.ink}" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="3 7"/><text x="${(a+b)/2}" y="${y-12}" text-anchor="middle" font-size="13" font-weight="600" fill="${C.red}" font-family="Onest,sans-serif">волокна нет</text>`;
+const fib=(y,dir,on)=>{const a=lx+26,b=rx-26;if(!on)return `<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="${C.ink}" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="3 7"/><text x="${(a+b)/2}" y="${y-12}" text-anchor="middle" font-size="13" font-weight="600" fill="${C.red}" ${F2}>${n?'':'обратной линии нет'}</text>`;
 const pul=[0,1,2,3].map(i=>`<circle r="4.5" fill="#fff"><animateMotion dur="1.6s" begin="${i*.4}s" repeatCount="indefinite" path="M${dir>0?a:b} ${y}H${dir>0?b:a}"/></circle>`).join('');
-return `<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="${C.lime}" stroke-opacity=".2" stroke-width="10" stroke-linecap="round"/><line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="${C.lime}" stroke-width="2.5"/>${RM?'':pul}<text x="${(a+b)/2}" y="${y-14}" text-anchor="middle" font-size="13" font-weight="600" fill="${C.ink}" font-family="Onest,sans-serif">${dir>0?'туда →':'← обратно'}</text>`};
-const d=pmode==='diode';ps.innerHTML=dev(xl,'Завод')+dev(xr,'Офис')+fib(ya,1,true)+fib(yb,-1,!d)+port(lx,ya,true,true)+port(rx,ya,false,true)+port(lx,yb,false,!d)+port(rx,yb,true,!d)+(d?`<text x="${rx}" y="${yb+34}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${C.red}" font-family="Onest,sans-serif">${n?'нет TX':'нет передатчика'}</text>`:'')+`<text x="${w/2}" y="${h-16}" text-anchor="middle" font-size="${n?13:14}" font-weight="600" fill="${d?C.lime:C.mut}" font-family="Onest,sans-serif">${d?'Свет идёт только слева направо':'Две дороги: данные ходят в обе стороны'}</text>`};
+return `<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="${C.lime}" stroke-opacity=".2" stroke-width="10" stroke-linecap="round"/><line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="${C.lime}" stroke-width="2.5"/>${RM?'':pul}<text x="${(a+b)/2}" y="${y-14}" text-anchor="middle" font-size="13" font-weight="600" fill="${C.ink}" ${F2}>${dir>0?'туда →':'← обратно'}</text>`};
+const d=pmode==='diode';
+ps.innerHTML=`<rect width="${w/2}" height="${h}" fill="rgba(31,162,214,.04)"/>`+factory(xl+bw/2-82*k,10,k)+office(xr+bw/2-82*k,10,k)+`<path d="M${xl+bw/2} ${10+122*k}V${y0}M${xr+bw/2} ${10+118*k}V${y0}" stroke="rgba(239,232,216,.25)" stroke-width="2" stroke-dasharray="3 5"/>`
++dev(xl,'Sender')+dev(xr,'Receiver')+fib(ya,1,true)+fib(yb,-1,!d)+port(lx,ya,true,true)+port(rx,ya,false,true)+port(lx,yb,false,!d)+port(rx,yb,true,!d)+(d?`<text x="${rx}" y="${yb+30}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${C.red}" ${F2}>${n?'нет TX':'нет передатчика'}</text>`:'')+`<text x="${w/2}" y="${h-12}" text-anchor="middle" font-size="${n?13:14}" font-weight="600" fill="${d?C.lime:C.mut}" ${F2}>${d?(n?'Свет идёт только в одну сторону':'Свет идёт только из заводской сети в сеть предприятия'):(n?'Данные ходят в обе стороны':'Две дороги: данные ходят в обе стороны')}</text>`};
 new ResizeObserver(drawPhys).observe(pf);smilIO.observe(ps);
 const setP=m=>{pmode=m;$('#pNormal').setAttribute('aria-selected',m==='normal');$('#pDiode').setAttribute('aria-selected',m==='diode');drawPhys()};
 $('#pNormal').onclick=()=>setP('normal');$('#pDiode').onclick=()=>setP('diode');
 
 /* ---------- SCHEME ---------- */
 const MODES={
-tele:{L:[['Оборудование','Турбины, насосы, счётчики. Ими управляют контроллеры (PLC) и SCADA.'],['Сборщик протоколов','Опрашивает оборудование на его языке: IEC 104, OPC UA, MQTT. Диалог из вопросов и ответов остаётся внутри завода.'],['Kafka на Caster','Очередь-буфер: складывает измерения по темам, чтобы ничего не потерялось при всплесках.'],['HL Caster','Упаковывает каждую запись в JSON-конверт с номером и отправляет UDP-пакетом. Ответа не ждёт.']],
-D:['Дата-диод','Свет идёт только от Caster к Catcher. Обратного волокна нет.'],
-R:[['HL Catcher','Принимает пакеты, распаковывает и кладёт в свою Kafka в ту же тему.'],['Kafka на Catcher','Копия потока уже в безопасной зоне. Отсюда её читают все потребители.'],['Провайдер','Отдаёт данные в привычном виде, например как сервер IEC 104 или OPC UA.'],['Потребители','Grafana, история процесса, аналитика, облако. Видят завод, но дотянуться до него не могут.']]},
-file:{L:[['File Browser','Оператор загружает файл через веб-страницу на Caster.'],['Папка diode_out','Исходящие файлы ждут отправки.'],['Godiode: отправка','Режет файл на куски, шлёт манифест и куски по UDP и может повторить отправку.']],
-D:['Дата-диод','Куски файла идут одним направлением, по тому же волокну.'],
-R:[['Godiode: приём','Собирает куски и сверяет контрольную сумму. Битый файл не появится.'],['Папка diode_in','Готовые файлы на стороне офиса.'],['File Browser','Сотрудник скачивает файл через веб-страницу.']]}};
+tele:{L:[['Оборудование','Турбины, насосы, счётчики. Ими управляют контроллеры (PLC) и SCADA.'],['Сборщик протоколов','Опрашивает оборудование на его языке: IEC 104, OPC UA. Диалог из вопросов и ответов остаётся внутри завода.'],['Буфер на Sender','Очередь складывает измерения, чтобы ничего не потерялось при всплесках.'],['Отправка','Sender упаковывает каждую запись с номером и отправляет UDP-пакетом. Ответа не ждёт.']],
+D:['Дата-диод','Свет идёт только от Sender к Receiver. Обратной линии нет.'],
+R:[['Приём','Receiver принимает пакеты, проверяет номера и распаковывает.'],['Буфер на Receiver','Копия потока уже в сети предприятия. Отсюда её читают все потребители.'],['Провайдер','Отдаёт данные в привычном виде, например как сервер IEC 104 или OPC UA.'],['Потребители','Дашборды, история процесса, аналитика, SIEM. Видят завод, но дотянуться до него не могут.']]},
+file:{L:[['File Browser','Оператор загружает файл через веб-страницу на Sender.'],['Папка diode_out','Исходящие файлы ждут отправки.'],['Godiode: отправка','Режет файл на куски, шлёт манифест и куски по UDP и может повторить отправку.']],
+D:['Дата-диод','Куски файла идут в одном направлении, по той же линии.'],
+R:[['Godiode: приём','Собирает куски и сверяет контрольную сумму. Битый файл не появится.'],['Папка diode_in','Готовые файлы в сети предприятия.'],['File Browser','Сотрудник скачивает файл через веб-страницу.']]}};
 MODES.atk={L:MODES.tele.L,D:MODES.tele.D,R:MODES.tele.R};
-const ATK=[['Интернет','Хакер или заражённый офисный компьютер начинает атаку.'],['Потребители','Допустим худшее: взломали сервер с графиками.'],['Провайдер','Взломан и сервер, который раздаёт данные.'],['Kafka на Catcher','Под контролем и очередь данных снаружи.'],['HL Catcher','Даже компьютер Catcher в руках хакера.'],['Дата-диод','Пробует отправить команду назад. Фотоприёмник не умеет светить: сигнал не уходит.'],['Завод','Не затронут. Ни одного бита не пришло.']];
+const ATK=[['Интернет','Хакер или заражённый компьютер в сети предприятия начинает атаку.'],['Потребители','Допустим худшее: взломали сервер с дашбордами.'],['Провайдер','Взломан и сервер, который раздаёт данные.'],['Буфер на Receiver','Под контролем и очередь данных снаружи.'],['Приём','Даже компьютер Receiver в руках хакера.'],['Дата-диод','Пробует отправить команду назад. Фотоприёмник не умеет светить: сигнал не уходит.'],['Завод','Не затронут. Ни одного бита не пришло.']];
 const ss=$('#sch'),sf=$('#schFig'),log=$('#log');let mode='tele',route=[],prog2=0,curIdx=-1,schLast=performance.now(),hold=0,schVis=true;
 const layout=()=>{const w=sf.clientWidth,h=sf.clientHeight,m=MODES[mode],two=w>=560,n=m.L.length,pos=[];
 if(two){const colW=Math.min(230,w*.34),lx=18,rx=w-18-colW,top=60,gap=(h-top-50-n*56)/(n-1);m.L.forEach((s,i)=>pos.push({x:lx,y:top+i*(56+gap),w:colW,h:56,t:s[0],side:'L'}));const by=top+(n-1)*(56+gap)+28;pos.push({x:w/2-48,y:by-58,w:96,h:116,t:m.D[0],side:'D'});m.R.forEach((s,i)=>pos.push({x:rx,y:top+(n-1-i)*(56+gap),w:colW,h:56,t:s[0],side:'R'}))}
@@ -624,8 +725,14 @@ else{const bw=w-32,bh=42,gap=10;let y=54;m.L.forEach(s=>{pos.push({x:16,y,w:bw,h
 return{w,h,two,pos}};
 const center=p=>({x:p.x+p.w/2,y:p.y+p.h/2});
 const buildRoute=L=>{const n=MODES[mode].L.length;if(mode!=='atk')return L.pos.map((p,i)=>({...center(p),i}));const net={x:L.w-34,y:L.two?26:L.h-16};const r=[{...net,i:-1}];for(let i=L.pos.length-1;i>n;i--)r.push({...center(L.pos[i]),i});const D=L.pos[n];r.push({x:L.two?D.x+D.w:D.x+D.w/2,y:L.two?D.y+D.h/2:D.y+D.h,i:n});return r};
-const renderLog=()=>{const m=MODES[mode],items=mode==='atk'?ATK:[...m.L,m.D,...m.R];log.innerHTML=items.map((s,i)=>`<li data-i="${i}"><b>${i+1}. ${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('');log.querySelectorAll('li').forEach(li=>li.onclick=()=>{relayout();const i=+li.dataset.i;prog2=Math.min(i,route.length-1)/(route.length-1);hold=0;curIdx=-1})};
-const setLog=i=>{if(i===curIdx)return;curIdx=i;log.querySelectorAll('li').forEach((li,j)=>{li.classList.toggle('on',j===i);li.classList.toggle('block',mode==='atk'&&j>=5&&j===i)})};
+const renderLog=()=>{const m=MODES[mode],items=mode==='atk'?ATK:[...m.L,m.D,...m.R];log.innerHTML=items.map((s,i)=>`<li data-i="${i}"><b>${i+1}. ${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('');log.querySelectorAll('li').forEach(li=>li.onclick=()=>goStep(+li.dataset.i))};
+const nItems=()=>mode==='atk'?ATK.length:MODES[mode].L.length+1+MODES[mode].R.length;
+const sCount=$('#sCount'),sPlay=$('#sPlay');let auto=!RM;
+const setAuto=a=>{auto=a;sPlay.textContent=a?'Пауза':'Играть';sPlay.setAttribute('aria-pressed',a);schLast=performance.now()};
+const goStep=i=>{if(!schL)relayout();const N=nItems();i=Math.max(0,Math.min(N-1,i));setAuto(false);const segs=route.length-1;
+if(mode==='atk'){if(i<=4){prog2=Math.min(1,i/segs+.001);hold=0}else{prog2=1;hold=i===5?0:.7}}else{prog2=i/segs;hold=0}curIdx=-1;drawSch()};
+$('#sPrev').onclick=()=>goStep(curIdx-1);$('#sNext').onclick=()=>goStep(curIdx+1);sPlay.onclick=()=>{if(!auto&&curIdx>=nItems()-1){prog2=0;hold=0}setAuto(!auto)};
+const setLog=i=>{if(i===curIdx)return;curIdx=i;sCount.textContent='Шаг '+(i+1)+' из '+nItems();log.querySelectorAll('li').forEach((li,j)=>{li.classList.toggle('on',j===i);li.classList.toggle('block',mode==='atk'&&j>=5&&j===i)})};
 let schL=null,schKey='',dotA,dotB,ring;
 const relayout=()=>{schL=layout();route=buildRoute(schL);schKey=''};
 const drawSch=()=>{if(!schL)relayout();const L=schL,n=MODES[mode].L.length;if(L.w<120||L.h<120){schL=null;return}
@@ -633,14 +740,14 @@ const pp=pathPt(route,Math.min(prog2,1));let active=mode==='atk'?(prog2>=1?(hold
 const blockedNow=mode==='atk'&&prog2>=1;const key=mode+'|'+active+'|'+blockedNow+'|'+L.w+'x'+L.h;
 if(key!==schKey){schKey=key;ss.setAttribute('viewBox',`0 0 ${L.w} ${L.h}`);
 const nodeIdx=mode==='atk'?(active<=0?-1:route[Math.min(active,route.length-1)].i):active;let s='';const F='font-family="Onest,sans-serif"';
-if(L.two){s+=`<rect width="${L.w/2}" height="${L.h}" fill="rgba(31,162,214,.035)"/><line x1="${L.w/2}" y1="0" x2="${L.w/2}" y2="${L.h}" stroke="rgba(31,162,214,.4)" stroke-dasharray="2 8" stroke-width="2"/><text x="18" y="32" ${F} font-size="14" font-weight="700" fill="${C.ink}">Caster · внутри завода</text><text x="${L.w/2+18}" y="32" ${F} font-size="14" font-weight="700" fill="${C.ink}">Catcher · снаружи</text>`}
-else{const D=L.pos[n];s+=`<rect width="${L.w}" height="${D.y-4}" fill="rgba(31,162,214,.035)"/><text x="16" y="32" ${F} font-size="14" font-weight="700" fill="${C.ink}">Caster · внутри завода</text><text x="16" y="${D.y+D.h+30}" ${F} font-size="14" font-weight="700" fill="${C.ink}">Catcher · снаружи</text>`}
+if(L.two){s+=`<rect width="${L.w/2}" height="${L.h}" fill="rgba(31,162,214,.035)"/><line x1="${L.w/2}" y1="0" x2="${L.w/2}" y2="${L.h}" stroke="rgba(31,162,214,.4)" stroke-dasharray="2 8" stroke-width="2"/><text x="18" y="32" ${F} font-size="14" font-weight="700" fill="${C.ink}">Sender · заводская сеть</text><text x="${L.w/2+18}" y="32" ${F} font-size="14" font-weight="700" fill="${C.ink}">Receiver · сеть предприятия</text>`}
+else{const D=L.pos[n];s+=`<rect width="${L.w}" height="${D.y-4}" fill="rgba(31,162,214,.035)"/><text x="16" y="32" ${F} font-size="14" font-weight="700" fill="${C.ink}">Sender · заводская сеть</text><text x="16" y="${D.y+D.h+30}" ${F} font-size="14" font-weight="700" fill="${C.ink}">Receiver · сеть предприятия</text>`}
 const all=L.pos.map(center);s+=`<polyline points="${all.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="${C.ink}" stroke-opacity=".2" stroke-width="2"/>`;
 L.pos.forEach((p,i)=>{const on=i===nodeIdx,isD=p.side==='D',blocked=isD&&blockedNow,dim=mode==='atk'&&p.side==='L';
 const fill=isD?(blocked?C.red:C.lime):(on?C.ink:'#12171c'),tc=isD?(blocked?'#fff':'#0a0d11'):(on?'#0a0d11':C.ink);
 s+=`<g opacity="${dim?.4:1}"><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="12" fill="${fill}" stroke="${isD?fill:(on?C.ink:'rgba(239,232,216,.25)')}" stroke-width="1.5"/>`;
 if(isD&&L.two)s+=`<text x="${p.x+p.w/2}" y="${p.y+p.h/2-6}" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="13" font-weight="700" fill="${tc}">Дата-</text><text x="${p.x+p.w/2}" y="${p.y+p.h/2+12}" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="13" font-weight="700" fill="${tc}">диод</text>`;
-else s+=`<text x="${p.x+p.w/2}" y="${p.y+p.h/2+5}" text-anchor="middle" ${F} font-size="14" font-weight="600" fill="${tc}">${esc(isD?'Дата-диод · одно волокно':p.t)}</text>`;s+='</g>'});
+else s+=`<text x="${p.x+p.w/2}" y="${p.y+p.h/2+5}" text-anchor="middle" ${F} font-size="14" font-weight="600" fill="${tc}">${esc(isD?'Дата-диод · одно направление':p.t)}</text>`;s+='</g>'});
 if(mode==='atk'){const r0=route[0];s+=`<text x="${r0.x-14}" y="${r0.y+5}" text-anchor="end" ${F} font-size="13" font-weight="700" fill="${C.red}">интернет</text>`;
 if(blockedNow){const st=route[route.length-1];s+=`<circle id="schRing" cx="${st.x}" cy="${st.y}" r="10" fill="none" stroke="${C.red}" stroke-width="3"/><text x="${L.w/2}" y="${L.two?L.pos[n].y-18:L.pos[n].y-10}" text-anchor="middle" ${F} font-size="14" font-weight="700" fill="${C.red}">✕ дальше пути нет</text>`}}
 const col=mode==='atk'?C.red:C.lime;s+=`<circle id="schDotA" r="15" fill="${col}" opacity=".25"/><circle id="schDotB" r="7" fill="${col}"/>`;ss.innerHTML=s;
@@ -649,8 +756,8 @@ const X=pp.x.toFixed(1),Y=pp.y.toFixed(1);dotA.setAttribute('cx',X);dotA.setAttr
 if(ring){ring.setAttribute('r',(10+Math.min(hold,1)*24).toFixed(1));ring.setAttribute('opacity',Math.max(0,1-hold).toFixed(2))}};
 new ResizeObserver(()=>{relayout();drawSch()}).observe(sf);
 let schRaf=0;new IntersectionObserver(es=>{schVis=es[0].isIntersecting;if(schVis&&!RM&&!schRaf){schLast=performance.now();schRaf=requestAnimationFrame(schLoop)}}).observe(sf);
-const schLoop=now=>{const dt=Math.min(.05,(now-schLast)/1000);schLast=now;if(!schVis){schRaf=0;return}const segs=Math.max(1,route.length-1);if(prog2<1)prog2=Math.min(1,prog2+dt/(segs*1.15));else{hold+=dt*.6;if(hold>2.4){prog2=0;hold=0}}drawSch();schRaf=requestAnimationFrame(schLoop)};
-$$('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$('[data-mode]').forEach(x=>x.setAttribute('aria-selected',x===b));prog2=0;hold=0;curIdx=-1;relayout();renderLog();drawSch()});
+const schLoop=now=>{const dt=Math.min(.05,(now-schLast)/1000);schLast=now;if(!schVis){schRaf=0;return}const segs=Math.max(1,route.length-1);if(!auto){}else if(prog2<1)prog2=Math.min(1,prog2+dt/(segs*1.15));else{hold+=dt*.6;if(hold>2.4){prog2=0;hold=0}}drawSch();schRaf=requestAnimationFrame(schLoop)};
+$$('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$('[data-mode]').forEach(x=>x.setAttribute('aria-selected',x===b));prog2=0;hold=0;curIdx=-1;relayout();renderLog();setAuto(!RM);drawSch()});
 renderLog();if(RM){prog2=.5;drawSch()}
 }
 </script>
