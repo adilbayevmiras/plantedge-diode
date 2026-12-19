@@ -595,7 +595,7 @@ gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')gstep(1);if(e.key==='
 /* video */
 const reel=$('#reel'),play=$('#play');
 play.onclick=()=>{play.classList.add('off');reel.play().catch(()=>{play.classList.remove('off')})};
-reel.addEventListener('play',()=>play.classList.add('off'));reel.addEventListener('ended',()=>play.classList.remove('off'));
+reel.addEventListener('play',()=>play.classList.add('off'));
 $$('.vlist button').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;const go=()=>{reel.currentTime=t;reel.play().catch(()=>{})};if(reel.readyState>=1)go();else{reel.preload='auto';reel.addEventListener('loadedmetadata',go,{once:true});reel.load()}});
 const phone=$('.phone');
 $$('.to-video').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();nav.classList.add('hide');navHidden=true;phone.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});history.replaceState(null,'','#video')}));
