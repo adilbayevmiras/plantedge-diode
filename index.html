@@ -346,7 +346,7 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 <circle r="4" fill="#fff"><animateMotion dur="1.2s" repeatCount="indefinite" path="M256 375H344"/></circle>
 <circle r="4" fill="#fff"><animateMotion dur="1.2s" begin=".6s" repeatCount="indefinite" path="M256 375H344"/></circle>
 <g transform="translate(300 330)"><rect x="-52" y="-14" width="104" height="26" rx="13" fill="rgba(10,13,17,.9)" stroke="rgba(31,162,214,.5)"/><text y="4" text-anchor="middle" font-family="Onest,sans-serif" font-weight="600" font-size="12.5" fill="#1fa2d6">дата-диод</text></g>
-<g transform="translate(300 450)"><rect x="-96" y="-15" width="192" height="28" rx="14" fill="#e4572e"/><text y="4" text-anchor="middle" font-family="Onest,sans-serif" font-weight="700" font-size="12.5" fill="#fff">✕ обратно: нет передатчика</text></g>
+<g transform="translate(300 450)"><rect x="-96" y="-15" width="192" height="28" rx="14" fill="#e4572e"/><text y="4" text-anchor="middle" font-family="Onest,sans-serif" font-weight="700" font-size="12.5" fill="#fff">✕ обратного волокна нет</text></g>
 <!-- server and dashboard -->
 <path d="M398 344 V293 H478" fill="none" stroke="rgba(239,232,216,.3)" stroke-width="2"/>
 <g transform="translate(478 256)"><rect width="76" height="74" rx="7" fill="#161c22" stroke="rgba(239,232,216,.35)"/><rect x="8" y="9" width="60" height="14" rx="3" fill="#2a3138"/><rect x="8" y="30" width="60" height="14" rx="3" fill="#2a3138"/><rect x="8" y="51" width="60" height="14" rx="3" fill="#2a3138"/><circle cx="60" cy="16" r="2.5" fill="#1fa2d6"><animate attributeName="opacity" values="1;.2;1" dur=".8s" repeatCount="indefinite"/></circle><circle cx="60" cy="37" r="2.5" fill="#5bd16f"/><circle cx="60" cy="58" r="2.5" fill="#1fa2d6"><animate attributeName="opacity" values=".2;1;.2" dur="1.1s" repeatCount="indefinite"/></circle><text x="38" y="96" text-anchor="middle" font-family="Onest,sans-serif" font-size="13" fill="#a9a596">сервер истории</text></g>
@@ -361,7 +361,7 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 </div>
 </div>
 <div class="feats">
-<div class="card feat" data-r style="--i:1"><svg viewBox="0 0 44 44" fill="none" stroke="#1fa2d6" stroke-width="2.4" stroke-linecap="round"><path d="M6 22h26M26 14l8 8-8 8"/><path d="M14 34l-6-6M8 34l6-6" stroke="#e4572e"/></svg><h3>Физически односторонний канал</h3><p>У приёмника нет передатчика. Обратный путь невозможен даже при ошибке в настройке.</p></div>
+<div class="card feat" data-r style="--i:1"><svg viewBox="0 0 44 44" fill="none" stroke="#1fa2d6" stroke-width="2.4" stroke-linecap="round"><path d="M6 22h26M26 14l8 8-8 8"/><path d="M14 34l-6-6M8 34l6-6" stroke="#e4572e"/></svg><h3>Физически односторонний канал</h3><p>Стороны соединяет одно оптическое волокно, и свет идёт по нему только от завода. Обратного волокна нет, и ошибка в настройке его не создаст.</p></div>
 <div class="card feat" data-r style="--i:2"><svg viewBox="0 0 44 44" fill="none" stroke="#1fa2d6" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="10" width="32" height="24" rx="4"/><path d="M12 18h6M12 24h12M26 18h6"/></svg><h3>Промышленные протоколы</h3><p>Данные напрямую с контроллеров по IEC 104 и OPC UA.</p></div>
 <div class="card feat" data-r style="--i:3"><svg viewBox="0 0 44 44" fill="none" stroke="#1fa2d6" stroke-width="2.4" stroke-linecap="round"><path d="M12 6h14l8 8v24H12z"/><path d="M17 26l4 4 7-8"/></svg><h3>Передача файлов с проверкой</h3><p>Файл собирается и сверяется по контрольной сумме. Повреждённый файл не появится.</p></div>
 <div class="card feat" data-r style="--i:4"><svg viewBox="0 0 44 44" fill="none" stroke="#1fa2d6" stroke-width="2.4" stroke-linecap="round"><path d="M8 34V22M16 34V14M24 34V24M32 34V10"/><path d="M6 38h32"/></svg><h3>Данные для всех систем предприятия</h3><p>История процесса, дашборды, SIEM и отчёты получают копию потока.</p></div>
@@ -415,7 +415,7 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 <section id="physics"><div class="wrap">
 <div class="head">
 <h2 class="split">Как это работает физически</h2>
-<p class="lead" data-r>В обычной сетевой линии две дороги: туда и обратно. В дата-диоде обратную дорогу убирают совсем: на стороне завода стоит только передатчик, на стороне предприятия только приёмник.</p>
+<p class="lead" data-r>В обычной сетевой линии две дороги: туда и обратно. В дата-диоде обратную дорогу убирают совсем: стороны соединяет одно волокно, и свет идёт по нему только от передатчика завода к приёмнику предприятия.</p>
 </div>
 <div class="tabs" role="tablist" aria-label="Режим линии" data-r>
 <button class="tab" role="tab" aria-selected="false" id="pNormal">Обычная сеть</button>
@@ -425,7 +425,7 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 <div class="stage" data-r><div class="fig" id="physFig"><svg id="phys" role="img" aria-label="Оптическая линия: передатчик и приёмник"></svg></div></div>
 <ul class="steps">
 <li data-r><div><b>Свет вместо тока</b><span>Данные идут вспышками лазера по оптоволокну: вспышка означает единицу, темнота означает ноль.</span></div></li>
-<li data-r style="--i:1"><div><b>Одно направление</b><span>На стороне завода только передатчик (TX), на стороне предприятия только фотоприёмник (RX). Обратной линии нет.</span></div></li>
+<li data-r style="--i:1"><div><b>Одно направление</b><span>Передатчик (TX) завода светит в одно волокно, фотоприёмник (RX) предприятия ловит свет. Обратного волокна нет.</span></div></li>
 <li data-r style="--i:2"><div><b>Приёмник не умеет светить</b><span>Фотоприёмник может только ловить свет. Ни одна программа не заставит его отправить сигнал назад.</span></div></li>
 <li data-r style="--i:3"><div><b>Назад не проходит ни бита</b><span>Даже если взломать всё на стороне предприятия, до завода не дойдёт ни один сигнал.</span></div></li>
 </ul>
@@ -532,7 +532,7 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 <section id="faq"><div class="wrap faq">
 <h2 class="split">Частые вопросы</h2>
 <div>
-<details open><summary>Можно ли взломать дата-диод?</summary><p>Обойти физику диода и отправить данные в обратную сторону нельзя: в приёмнике физически нет передатчика, и никакая программа его не создаст. Но диод защищает только этот канал. Серверы-посредники, Wi-Fi, флешки и внутреннюю сеть завода всё равно нужно защищать стандартными средствами ИБ. Атака на посредников может, например, остановить передачу данных, но не откроет путь внутрь.</p></details>
+<details open><summary>Можно ли взломать дата-диод?</summary><p>Обойти физику диода и отправить данные в обратную сторону нельзя: обратного волокна физически нет, и никакая программа его не проложит. Но диод защищает только этот канал. Серверы-посредники, Wi-Fi, флешки и внутреннюю сеть завода всё равно нужно защищать стандартными средствами ИБ. Атака на посредников может, например, остановить передачу данных, но не откроет путь внутрь.</p></details>
 <details><summary>Можно ли через диод управлять заводом?</summary><p>Нет. В схеме мониторинга данные идут только наружу, и команду оборудованию через диод отправить нельзя. Управление ведётся изнутри заводской сети. Если предприятию нужен удалённый доступ, это отдельная задача и отдельный защищённый канал, который диод не заменяет.</p></details>
 <details><summary>Что будет, если пакет потеряется?</summary><p>Переспросить нельзя, поэтому защиту от потерь закладывают заранее: пакеты нумеруют, добавляют избыточные коды восстановления (FEC) и дублируют отправку, а буферная очередь на входе сглаживает всплески трафика, чтобы приёмник не захлебнулся. В конце контрольная сумма проверяет, что файл собрался без ошибок.</p></details>
 <details><summary>Как обновляется ПО диода?</summary><p>Через сам диод обновление внутрь не пройдёт, поэтому две стороны обновляют по-разному. Компьютер-приёмник в сети предприятия обновляют как обычный сервер. Компьютер-отправитель на заводе обновляют только изнутри заводской сети: пакеты сначала проверяют на тестовом стенде, сверяют подпись и контрольную сумму, затем переносят по регламенту заводского обновления. Версии ОС и программ фиксируют и обновляют плановыми окнами с возможностью отката.</p></details>
@@ -669,10 +669,10 @@ server(c,g.srv.x,g.srv.y,g.s);label(c,g.srv.x,g.srv.y+44*g.s,'Сервер','п�
 globe(c,g.net.x,g.net.y,22);label(c,g.net.x,g.net.y+46,'Интернет','');
 for(const p of packets){if(p.k!=='a')continue;const q=pathPt(atkPath(g),Math.min(p.t,1));c.save();c.translate(q.x,q.y);c.rotate(clock*4);c.fillStyle=C.red;c.shadowColor=C.red;c.shadowBlur=16;for(let i=0;i<8;i++){c.rotate(Math.PI/4);c.fillRect(-1.5,5,3,5)}c.beginPath();c.arc(0,0,6.5,0,7);c.fill();c.restore()}
 for(const b of bursts){const k=b.t;c.strokeStyle=C.red;c.lineWidth=2.5;c.globalAlpha=Math.max(0,1-k);c.beginPath();c.arc(b.x,b.y,8+k*28,0,7);c.stroke();c.globalAlpha=Math.min(1,Math.max(0,(1.6-k)*2));
-if(c.globalAlpha>0){const s='✕ у приёмника нет передатчика';c.font=font(700,13);const tw=c.measureText(s).width+20,tx=(g.snd.x+g.rcv.x)/2,ty=b.y-60;c.fillStyle=C.red;rr(c,tx-tw/2,ty-17,tw,28,14);c.fill();c.fillStyle='#fff';c.textAlign='center';c.fillText(s,tx,ty+2)}c.globalAlpha=1}
+if(c.globalAlpha>0){const s='✕ обратного волокна нет';c.font=font(700,13);const tw=c.measureText(s).width+20,tx=(g.snd.x+g.rcv.x)/2,ty=b.y-60;c.fillStyle=C.red;rr(c,tx-tw/2,ty-17,tw,28,14);c.fill();c.fillStyle='#fff';c.textAlign='center';c.fillText(s,tx,ty+2)}c.globalAlpha=1}
 if(flash>0){const z=g.z;c.fillStyle=`rgba(228,87,46,${flash*.12})`;c.fillRect(z[4].x,0,z[5].x+z[5].w-z[4].x,H)}};
 const step=dt=>{clock+=dt;if(clock>nextData){sendData();nextData=clock+.8}
-for(const p of packets){p.t+=dt/(p.k==='d'?4:2.2);if(p.k==='a'&&p.t>=1&&!p.done){p.done=true;const g=geo();bursts.push({x:g.rcv.x-g.bw/2+4,y:g.cy,t:0});flash=1;resetAt=clock+5;status.textContent='Вирус упёрся в дата-диод. У Receiver нет передатчика, до заводской сети не дошло ни одного бита.';status.classList.add('alert')}
+for(const p of packets){p.t+=dt/(p.k==='d'?4:2.2);if(p.k==='a'&&p.t>=1&&!p.done){p.done=true;const g=geo();bursts.push({x:g.rcv.x-g.bw/2+4,y:g.cy,t:0});flash=1;resetAt=clock+5;status.textContent='Вирус упёрся в дата-диод. Обратного волокна нет, до заводской сети не дошло ни одного бита.';status.classList.add('alert')}
 if(p.k==='d'&&p.t>=1&&!p.done){p.done=true;bars.push(p.v);bars.shift()}}
 packets=packets.filter(p=>!(p.done&&(p.k==='d'||p.t>1)));for(const b of bursts)b.t+=dt*.7;bursts=bursts.filter(b=>b.t<1.6);flash=Math.max(0,flash-dt*1.5);
 if(clock>nextAtk&&!packets.some(p=>p.k==='a')&&!bursts.length)attack();
@@ -704,7 +704,7 @@ const pul=[0,1,2,3].map(i=>`<circle r="4.5" fill="#fff"><animateMotion dur="1.6s
 return `<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="${C.lime}" stroke-opacity=".2" stroke-width="10" stroke-linecap="round"/><line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="${C.lime}" stroke-width="2.5"/>${RM?'':pul}<text x="${(a+b)/2}" y="${y-14}" text-anchor="middle" font-size="13" font-weight="600" fill="${C.ink}" ${F2}>${dir>0?'туда →':'← обратно'}</text>`};
 const d=pmode==='diode';
 ps.innerHTML=`<rect width="${w/2}" height="${h}" fill="rgba(31,162,214,.04)"/>`+factory(xl+bw/2-82*k,10,k)+office(xr+bw/2-82*k,10,k)+`<path d="M${xl+bw/2} ${10+122*k}V${y0}M${xr+bw/2} ${10+118*k}V${y0}" stroke="rgba(239,232,216,.25)" stroke-width="2" stroke-dasharray="3 5"/>`
-+dev(xl,'Sender')+dev(xr,'Receiver')+fib(ya,1,true)+fib(yb,-1,!d)+port(lx,ya,true,true)+port(rx,ya,false,true)+port(lx,yb,false,!d)+port(rx,yb,true,!d)+(d?`<text x="${rx}" y="${yb+30}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${C.red}" ${F2}>${n?'нет TX':'нет передатчика'}</text>`:'')+`<text x="${w/2}" y="${h-12}" text-anchor="middle" font-size="${n?13:14}" font-weight="600" fill="${d?C.lime:C.mut}" ${F2}>${d?(n?'Свет идёт только в одну сторону':'Свет идёт только из заводской сети в сеть предприятия'):(n?'Данные ходят в обе стороны':'Две дороги: данные ходят в обе стороны')}</text>`};
++dev(xl,'Sender')+dev(xr,'Receiver')+fib(ya,1,true)+fib(yb,-1,!d)+port(lx,ya,true,true)+port(rx,ya,false,true)+port(lx,yb,false,!d)+port(rx,yb,true,!d)+(d?`<text x="${rx}" y="${yb+30}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${C.red}" ${F2}>${'не подключён'}</text>`:'')+`<text x="${w/2}" y="${h-12}" text-anchor="middle" font-size="${n?13:14}" font-weight="600" fill="${d?C.lime:C.mut}" ${F2}>${d?(n?'Свет идёт только в одну сторону':'Свет идёт только из заводской сети в сеть предприятия'):(n?'Данные ходят в обе стороны':'Две дороги: данные ходят в обе стороны')}</text>`};
 new ResizeObserver(drawPhys).observe(pf);smilIO.observe(ps);
 const setP=m=>{pmode=m;$('#pNormal').setAttribute('aria-selected',m==='normal');$('#pDiode').setAttribute('aria-selected',m==='diode');drawPhys()};
 $('#pNormal').onclick=()=>setP('normal');$('#pDiode').onclick=()=>setP('diode');
