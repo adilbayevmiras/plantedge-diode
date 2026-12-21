@@ -50,7 +50,7 @@ nav.hide{transform:translate(-50%,-140%)}
 .links a:hover{color:var(--ink);background:rgba(239,232,216,.07)}
 .navcta{margin-left:6px}.navcta .short{display:none}@media(max-width:400px){.navcta .long{display:none}.navcta .short{display:inline}}
 @media(max-width:860px){.links{display:none}.navcta{margin-left:auto}}
-nav .btn.navstand{display:none}@media(max-width:860px){nav .btn.navstand{display:inline-flex;margin-left:auto}nav .navstand+.navcta{margin-left:0}}
+nav .btn.navstand{margin-left:6px;gap:9px;background:#1fd18a;border-color:#1fd18a;color:#0a0d11;font-weight:700;box-shadow:0 0 0 0 rgba(31,209,138,.55);animation:standGlow 2.6s ease-out infinite}nav .btn.navstand:hover{background:#35e39c;border-color:#35e39c;box-shadow:0 10px 36px -8px rgba(31,209,138,.7);animation:none}nav .navstand .live{position:relative;width:8px;height:8px;border-radius:50%;background:#0a0d11;flex:none}nav .navstand .live::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #0a0d11;opacity:0;animation:standDot 1.6s ease-out infinite}nav .navstand .short{display:none}@keyframes standGlow{0%{box-shadow:0 0 0 0 rgba(31,209,138,.55)}70%,100%{box-shadow:0 0 0 12px rgba(31,209,138,0)}}@keyframes standDot{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.5);opacity:0}}@media(prefers-reduced-motion:reduce){nav .btn.navstand,nav .navstand .live::after{animation:none}}@media(max-width:860px){nav .btn.navstand{margin-left:auto}nav .navstand+.navcta{margin-left:0}}@media(max-width:560px){nav .navstand .long{display:none}nav .navstand .short{display:inline}}
 
 /* ---------- buttons ---------- */
 .btn{--mx:0px;--my:0px;position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid var(--line);background:rgba(239,232,216,.04);color:var(--ink);font:600 16px Onest,system-ui,sans-serif;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transform:translate(var(--mx),var(--my));transition:transform .35s var(--ease),border-color .3s,background .3s,box-shadow .3s}
@@ -287,8 +287,8 @@ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{display:grid;grid
 
 <nav id="nav">
 <a class="logo" href="#top" aria-label="JEBE, в начало страницы"><svg viewBox="-10 0 110 150" aria-hidden="true"><rect x="20" y="6" width="60" height="10" fill="#efe8d8"/><polygon points="20,58 80,58 50,16" fill="#1fa2d6"/><rect x="42" y="56" width="16" height="48" fill="#efe8d8"/><path d="M50 102V104A22 22 0 0 1 6 104" fill="none" stroke="#efe8d8" stroke-width="16"/></svg><span>JEBE</span></a>
-<div class="links"><a href="#model">Как работает</a><a href="demo/">Стенд</a><a href="#scheme">Схема</a><a href="#hardware">Прототип</a><a href="#faq">Вопросы</a></div>
-<a class="btn sm navstand" href="demo/">Стенд</a>
+<div class="links"><a href="#model">Как работает</a><a href="#scheme">Схема</a><a href="#hardware">Прототип</a><a href="#faq">Вопросы</a></div>
+<a class="btn sm navstand" href="demo/"><i class="live" aria-hidden="true"></i><span class="long">Открыть стенд</span><span class="short">Стенд</span></a>
 <a class="btn lime sm navcta to-video" href="#video"><span class="long">Смотреть ролик</span><span class="short">Ролик</span></a>
 </nav>
 
