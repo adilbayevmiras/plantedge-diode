@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEBE · Демо‑стенд дата‑диода</title>
+<link rel="stylesheet" href="css/stand.css?v=11">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../" aria-label="JEBE, на главную страницу сайта">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 3h12" stroke="#2f5bff" stroke-width="2.6" stroke-linecap="round"/><path d="M12 6v10.5a3.5 3.5 0 0 1-7 0" fill="none" stroke="#0d1533" stroke-width="2.6" stroke-linecap="round"/><path d="M12 3.5l-3.2 4h6.4z" fill="#3fd0ff"/></svg>
+    <span>JEBE</span>
+  </a>
+  <a class="tosite" href="../">← На сайт</a>
+</header>
+
+<main class="page">
+  <section class="intro">
+    <div>
+      <h1>Как данные проходят из сети завода в сеть офиса</h1>
+      <p class="lead">Турбина на заводе передаёт показания в офис через дата‑диод. Нажмите «Начать» над стендом: он по шагам покажет передачу, один пакет изнутри, слабый свет в волокне и атаку на завод из офиса.</p>
+    </div>
+    <ul class="goals" aria-label="Что вы увидите">
+      <li>Данные идут светом по одному волокну, только из завода в офис</li>
+      <li>Как оптика влияет на передачу: мощность, затухание, ошибки</li>
+      <li>Атака из офиса не доходит до завода: пришло назад 0</li>
+    </ul>
+  </section>
+
+  <!-- ============ STAND ============ -->
+  <section class="stand" id="stand" aria-label="Стенд">
+    <div class="stand-head">
+      <div class="stand-title"><span class="dot live" id="liveDot"></span>Стенд JEBE <span class="muted">/ турбина TK‑1</span></div>
+      <div class="stand-ctrl">
+        <button class="btn ghost" id="btnFull" title="На весь экран">⛶</button>
+        <button class="btn ghost" id="btnReset" title="Сбросить стенд">↺</button>
+      </div>
+    </div>
+
+    <div class="guide" id="guide">
+      <div class="guide-text" aria-live="polite"><b id="gTitle"></b><p id="gText"></p></div>
+      <div class="guide-dots" id="gDots" aria-hidden="true"></div>
+      <button class="btn guide-back" id="btnBack" type="button" title="Предыдущий шаг (←)">← Назад</button>
+      <button class="btn guide-again" id="btnAgain" type="button" title="Показать этот шаг заново (R)">↻ Ещё раз</button>
+      <button class="btn primary guide-next" id="btnNext" type="button"></button>
+    </div>
+
+    <div class="topo" id="topo">
+      <!-- OT -->
+      <div class="zone ot">
+        <div class="zone-head"><h2>Сеть завода</h2></div>
+        <div class="plant">
+          <svg class="turbine" id="turbine" viewBox="0 0 120 120" aria-label="Турбина">
+            <circle cx="60" cy="60" r="54" fill="#102041" stroke="#2a3d6b" stroke-width="3"/>
+            <g id="rotor">
+              <path d="M60 60 L60 14 A10 10 0 0 1 72 22 Z" fill="#3fd0ff"/>
+              <path d="M60 60 L60 14 A10 10 0 0 1 72 22 Z" fill="#3fd0ff" transform="rotate(72 60 60)"/>
+              <path d="M60 60 L60 14 A10 10 0 0 1 72 22 Z" fill="#3fd0ff" transform="rotate(144 60 60)"/>
+              <path d="M60 60 L60 14 A10 10 0 0 1 72 22 Z" fill="#3fd0ff" transform="rotate(216 60 60)"/>
+              <path d="M60 60 L60 14 A10 10 0 0 1 72 22 Z" fill="#3fd0ff" transform="rotate(288 60 60)"/>
+            </g>
+            <circle cx="60" cy="60" r="9" fill="#e8eefc"/>
+          </svg>
+          <div class="plant-vals">
+            <div class="pv"><span>Мощность</span><b id="ot-mw">180</b><i>МВт</i></div>
+            <div class="pv"><span>Обороты</span><b id="ot-rpm">3000</b><i>об/мин</i></div>
+            <div class="pv"><span>Пар</span><b id="ot-steam">540</b><i>°C</i></div>
+            <div class="pv"><span>Давление</span><b id="ot-p">12,8</b><i>МПа</i></div>
+          </div>
+          <div class="load">
+            <label for="load">Нагрузка турбины <b id="loadVal">180 МВт</b></label>
+            <input type="range" id="load" min="100" max="200" step="5" value="180">
+          </div>
+        </div>
+        <div class="machine">
+          <div class="machine-head"><span class="mname">Sender</span></div>
+          <div class="log" id="logS" aria-live="off"></div>
+          <div class="mstats">
+            <div><span>Отправлено</span><b id="sSent">0</b></div>
+            <div class="back"><span>Пришло назад</span><b id="sBack">0</b></div>
+          </div>
+        </div>
+        <div class="rep">
+          <div><b>Копий каждого пакета</b><span>переспросить завод нельзя, поэтому шлём с запасом</span></div>
+          <div class="seg" id="repSeg" role="group" aria-label="Копий каждого пакета"><button data-rep="1" class="on">×1</button><button data-rep="2">×2</button><button data-rep="3">×3</button></div>
+        </div>
+      </div>
+
+      <!-- LINK -->
+      <div class="zone link">
+        <div class="zone-head"><h2>Оптическая линия</h2><span class="trust mid" id="linkState">свет идёт</span></div>
+        <div class="optic">
+          <div class="txrx tx" id="txBox"><div class="led" id="txLed"></div><b>TX</b><span>лазер:<br>светит</span></div>
+          <button type="button" class="fiber-gap" id="fiberSlot" aria-label="Обрезать или восстановить волокно" title="Нажмите, чтобы обрезать волокно"></button>
+          <div class="txrx rx" id="rxBox"><div class="pd" id="rxLed"></div><b>RX</b><span>фотодиод:<br>принимает свет</span></div>
+        </div>
+        <div class="noback"><span class="nb-line"></span><span class="nb-tag"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>обратного волокна нет</span><span class="nb-line"></span></div>
+
+        <div class="scope">
+          <div class="scope-head"><span>Свет в линии: первые 48 бит пакета</span><span class="muted" id="scopeSeq">пакет: нет</span></div>
+          <canvas id="scope" width="640" height="190" aria-label="Осциллограмма: свет лазера и сигнал фотодиода"></canvas>
+        </div>
+
+        <div class="budget">
+          <div class="budget-row">
+            <label for="km">Длина волокна <b id="kmVal">2 км</b></label>
+            <input type="range" id="km" min="0.1" max="60" step="0.1" value="2">
+          </div>
+          <div class="budget-row toggles">
+            <label class="tg"><input type="checkbox" id="dirty"> грязный разъём <i>+3 дБ</i></label>
+            <label class="tg"><input type="checkbox" id="bend"> перегиб волокна <i>+6 дБ</i></label>
+          </div>
+          <div class="powerbar" aria-label="Бюджет мощности">
+            <div class="pb-track"><div class="pb-fill" id="pbFill"></div><div class="pb-sens" title="Чувствительность приёмника"></div></div>
+            <div class="pb-scale"><span>темно</span><span>минимум для приёма</span><span>ярко</span></div>
+          </div>
+          <div class="budget-nums">
+            <div><span>Запас света</span><b id="margin">13,3 дБ</b></div>
+            <div><span>Битых пакетов</span><b id="fer">0%</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IT -->
+      <div class="zone it">
+        <div class="zone-head"><h2>Сеть офиса</h2></div>
+        <div class="machine">
+          <div class="machine-head"><span class="mname">Receiver</span><span class="hacked" id="hacked">офис взломан</span></div>
+          <div class="log" id="logR" aria-live="off"></div>
+          <div class="mstats">
+            <div><span>Принято</span><b id="rOk">0</b></div>
+            <div><span>Потеряно</span><b id="rLost">0</b></div>
+            <div><span>Битые</span><b id="rCrc">0</b></div>
+          </div>
+        </div>
+        <div class="dash">
+          <div class="dash-head"><span>Дашборд офиса</span><span class="age" id="age">нет данных</span></div>
+          <div class="dash-kpi">
+            <div><span>Мощность</span><b id="it-mw">-</b><i>МВт</i></div>
+            <div><span>Обороты</span><b id="it-rpm">-</b><i>об/мин</i></div>
+          </div>
+          <canvas id="trend" width="420" height="120" aria-label="График мощности, принятой в офисе"></canvas>
+        </div>
+        <button class="btn danger wide" id="btnAttack">Атаковать завод из офиса</button>
+        <button class="btn wide" id="btnCut">Обрезать волокно</button>
+      </div>
+
+      <svg class="overlay" id="overlay" aria-hidden="true"></svg>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+  </section>
+
+  <!-- ============ BELOW ============ -->
+  <section class="below">
+    <div class="card inspector">
+      <h3>Разбор пакета <span class="muted" id="inspSeq"></span></h3>
+      <div id="insp" class="insp-empty">Нажмите на строку в журнале Sender или Receiver: здесь появится, из чего состоит пакет.</div>
+    </div>
+
+    <div class="card term">
+      <div class="term-top">
+        <h3>Терминал</h3>
+        <div class="seg" id="roleSeg" role="group" aria-label="Чей терминал">
+          <button type="button" data-role="op" class="on">Оператор завода</button><button type="button" data-role="hack">Взломщик в офисе</button>
+        </div>
+      </div>
+      <div class="term-out" id="termOut"></div>
+      <div class="chips" id="chips"></div>
+      <form class="term-in" id="termForm" autocomplete="off">
+        <span id="prompt">завод$</span><input id="termInput" spellcheck="false" placeholder="help" aria-label="Команда">
+        <button class="btn small" type="submit">Enter ↵</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/sim.js?v=10"></script>
+<script src="js/ui.js?v=10"></script>
+</body>
+</html>
